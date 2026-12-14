@@ -1,0 +1,26 @@
+filters:
+  and:
+    - file.inFolder("04-Features")
+    - type == "feature"
+views:
+  - type: table
+    name: All Features
+    order:
+      - id
+      - title
+      - status
+      - priority
+      - layer
+    sort:
+      - property: id
+        direction: ASC
+  - type: table
+    name: High Priority
+    filters:
+      and:
+        - priority == "P0" || priority == "P1"
+    order:
+      - id
+      - title
+      - status
+      - layer
