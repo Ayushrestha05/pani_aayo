@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/explore/presentation/explore_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/notices/data/notices_repository.dart';
 import '../../features/notices/presentation/notices_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -24,15 +25,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'schedule/:rowId',
-                    builder: (context, state) => Scaffold(
-                      appBar: AppBar(
-                        title: Text(
-                          AppLocalizations.of(context)!.scheduleDetail,
-                        ),
-                      ),
-                      body: Center(
-                        child: Text(state.pathParameters['rowId'] ?? ''),
-                      ),
+                    builder: (context, state) => ScheduleDetailScreen(
+                      rowId: state.pathParameters['rowId'] ?? '',
                     ),
                   ),
                 ],
@@ -47,11 +41,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'area',
-                    builder: (context, state) => Scaffold(
-                      appBar: AppBar(
-                        title: Text(AppLocalizations.of(context)!.areaDetail),
-                      ),
-                      body: const SizedBox.shrink(),
+                    builder: (context, state) => ExploreAreaScreen(
+                      query: state.uri.queryParameters['q'] ?? '',
                     ),
                   ),
                 ],
@@ -66,14 +57,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: ':id',
-                    builder: (context, state) => Scaffold(
-                      appBar: AppBar(
-                        title: Text(AppLocalizations.of(context)!.noticeDetail),
-                      ),
-                      body: Center(
-                        child: Text(state.pathParameters['id'] ?? ''),
-                      ),
-                    ),
+                    builder: (context, state) {
+                      final id = state.pathParameters['id'] ?? '';
+                      return Consumer(
+                        builder: (context, ref, _) {
+                          final l = AppLocalizations.of(context)!;
+                          final notices =
+                              ref.watch(noticesProvider).value ??
+                              const [];
+                          for (final n in notices) {
+                            if ('${n.id}' == id) {
+                              return NoticeDetailScreen(notice: n);
+                            }
+                          }
+                          return Scaffold(
+                            appBar: AppBar(title: Text(l.noticeDetail)),
+                            body: Center(child: Text(l.noNotices)),
+                          );
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
