@@ -1,0 +1,24 @@
+---
+type: architecture
+title: Offline Storage
+status: active
+updated: 2026-12-14
+---
+
+# Offline Storage
+
+## sqflite (`pani_aayo.db`, version 1)
+
+| Table | Purpose | Key columns |
+|---|---|---|
+| `saved_locations` | User-pinned areas (My Water) | `id`, `branch`, `area_name`, `name_ne`, `lat`, `lng`, `created_at` |
+| `cached_schedule_rows` | Last fetched `/v1/schedules/current` rows per area/branch | `row_id` PK, `branch`, `area_query`, `payload_json`, `fetched_at` |
+| `cached_notices` | Last fetched `/v1/notices` | `id` PK, `payload_json`, `fetched_at` |
+| `pending_tap_reports` | Offline/429 report queue | `id`, `branch`, `area`, `zone`, `status`, `note`, `queued_at` |
+| `sync_meta` | Per-resource last-sync stamps | `key` PK, `value`, `updated_at` |
+
+## SharedPreferences keys
+
+`locale` (`en`|`ne`) · `theme_mode` (`system`|`light`|`dark`) · `use_dynamic_color` (bool) · `calendar_primary` (`bs`|`ad`) · `devanagari_digits` (bool) · `api_base_url_override` (String?, debug) · lead-time prefs under `alert_lead_minutes`.
+
+Managed by `PreferencesService` + `AppSettingsController` (Riverpod `Notifier`). See [[05-Decisions/ADR-002-Handwritten-Riverpod-Dio-Sqflite]].
