@@ -1,0 +1,76 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:pani_aayo/app.dart';
+import 'package:pani_aayo/core/network/api_models.dart';
+import 'package:pani_aayo/core/storage/preferences_service.dart';
+import 'package:pani_aayo/features/home/data/home_repository.dart'
+    show homeSchedulesProvider, savedLocationsProvider;
+import 'package:pani_aayo/features/home/domain/saved_location.dart';
+import 'package:pani_aayo/features/notices/data/notices_repository.dart'
+    show helplinesProvider, noticesProvider;
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  testWidgets('4 tabs render, switch, and settings toggles apply live', (
+    tester,
+  ) async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    tester.view.physicalSize = const Size(400, 2600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          savedLocationsProvider.overrideWith((ref) async => <SavedLocation>[]),
+          homeSchedulesProvider.overrideWith((ref) async => <ScheduleRow>[]),
+          noticesProvider.overrideWith((ref) async => <KuklNotice>[]),
+          helplinesProvider.overrideWith(
+            (ref) async => const HelplineDirectory(),
+          ),
+        ],
+        child: const PaniAayoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tab 0: Home (My Water), empty state CTA visible.
+    expect(find.text('My Water'), findsWidgets);
+    expect(find.text('No saved areas yet.'), findsOneWidget);
+    expect(find.text('Explore areas'), findsOneWidget);
+
+    // Tab 1: Explore.
+    await tester.tap(find.text('Explore').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsWidgets);
+
+    // Tab 2: Notices.
+    await tester.tap(find.text('Notices'));
+    await tester.pumpAndSettle();
+    expect(find.text('Citizen Notices'), findsOneWidget);
+
+    // Tab 3: Settings.
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Alerts & Settings'), findsOneWidget);
+
+    // Language EN -> NE applies live.
+    await tester.tap(find.text('नेपाली'));
+    await tester.pumpAndSettle();
+    expect(find.text('अलर्ट र सेटिङहरू'), findsOneWidget);
+    expect(find.text('थिम'), findsOneWidget);
+
+    // Dynamic color toggle and back to English.
+    final tile = find.byType(SwitchListTile).first;
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Alerts & Settings'), findsOneWidget);
+  });
+}
