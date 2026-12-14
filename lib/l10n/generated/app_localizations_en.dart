@@ -1,0 +1,196 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Pani Aayo!';
+
+  @override
+  String get tabHome => 'My Water';
+
+  @override
+  String get tabExplore => 'Explore';
+
+  @override
+  String get tabNotices => 'Notices';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get homeTitle => 'My Water';
+
+  @override
+  String get exploreTitle => 'Explore';
+
+  @override
+  String get noticesTitle => 'Notices & Helplines';
+
+  @override
+  String get settingsTitle => 'Alerts & Settings';
+
+  @override
+  String get citizenNotices => 'Citizen Notices';
+
+  @override
+  String get helplinesAndTankers => 'Helplines & Tankers';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get offlineCached => 'You\'re offline — showing saved data.';
+
+  @override
+  String get errorGeneric => 'Something went wrong.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get noSavedAreas => 'No saved areas yet.';
+
+  @override
+  String get noSavedAreasHint =>
+      'Save an area in Explore to track its water times here.';
+
+  @override
+  String get exploreCta => 'Explore areas';
+
+  @override
+  String get savedAreas => 'Saved areas';
+
+  @override
+  String get nextWater => 'Next water';
+
+  @override
+  String get noUpcomingWindow => 'No upcoming supply window found.';
+
+  @override
+  String get reportWaterFlowing => 'Water flowing';
+
+  @override
+  String get reportDryTap => 'Dry tap';
+
+  @override
+  String get reportSubmitted => 'Thanks! Your tap report was recorded.';
+
+  @override
+  String get reportQueued => 'You\'re offline — report queued to sync.';
+
+  @override
+  String get searchHint => 'Search areas (English or नेपाली)…';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get nearbyResults => 'Nearby';
+
+  @override
+  String get noResults => 'No results found.';
+
+  @override
+  String get branches => 'Branches';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get themeMode => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get dynamicColor => 'Material You dynamic color';
+
+  @override
+  String get calendarPrimary => 'Primary calendar';
+
+  @override
+  String get calendarsBs => 'BS first (वि.सं.)';
+
+  @override
+  String get calendarsAd => 'AD first (ई.सं.)';
+
+  @override
+  String get devanagariDigits => 'Devanagari numerals (०-९)';
+
+  @override
+  String get alertLeadTime => 'Alert lead time';
+
+  @override
+  String leadMinutes(int minutes) {
+    return '$minutes minutes before';
+  }
+
+  @override
+  String get apiBaseUrl => 'API base URL (debug)';
+
+  @override
+  String get apiBaseUrlHint => 'Leave empty for default';
+
+  @override
+  String get developer => 'Developer';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get waterFlowingNow => 'Water flowing now';
+
+  @override
+  String get dryTapNow => 'Dry tap reported';
+
+  @override
+  String get scheduleDetail => 'Schedule detail';
+
+  @override
+  String get areaDetail => 'Area schedule';
+
+  @override
+  String get noticeDetail => 'Notice';
+
+  @override
+  String get noNotices => 'No citizen notices yet.';
+
+  @override
+  String get noHelplines => 'No helpline contacts found.';
+
+  @override
+  String get tankerNotices => 'Tanker services';
+
+  @override
+  String get disruptionNotices => 'Supply disruptions';
+
+  @override
+  String crowdReports(int flowing, int dry) {
+    return '$flowing flowing · $dry dry (6h)';
+  }
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get saveArea => 'Save area';
+
+  @override
+  String get removeArea => 'Remove';
+}
