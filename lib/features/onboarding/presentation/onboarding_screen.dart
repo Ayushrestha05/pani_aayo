@@ -257,41 +257,42 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-              child: Column(
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(child: Text(l.onboardingStepOf(_step + 1, 2))),
-                      TextButton(
-                        onPressed: _busy ? null : _complete,
-                        child: Text(l.onboardingSkip),
-                      ),
-                    ],
-                  ),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ChoiceChip(
-                          label: const Text('English'),
-                          selected: settings.locale.languageCode == 'en',
-                          onSelected: (_) => ref
-                              .read(appSettingsProvider.notifier)
-                              .setLocale(const Locale('en')),
-                        ),
-                        const SizedBox(width: 4),
-                        ChoiceChip(
-                          label: const Text('नेपाली'),
-                          selected: settings.locale.languageCode == 'ne',
-                          onSelected: (_) => ref
-                              .read(appSettingsProvider.notifier)
-                              .setLocale(const Locale('ne')),
-                        ),
-                      ],
+                  Expanded(
+                    child: Text(
+                      l.onboardingStepOf(_step + 1, 2),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  ChoiceChip(
+                    label: const Text('EN'),
+                    visualDensity: VisualDensity.compact,
+                    selected: settings.locale.languageCode == 'en',
+                    onSelected: (_) => ref
+                        .read(appSettingsProvider.notifier)
+                        .setLocale(const Locale('en')),
+                  ),
+                  const SizedBox(width: 4),
+                  ChoiceChip(
+                    label: const Text('ने'),
+                    visualDensity: VisualDensity.compact,
+                    selected: settings.locale.languageCode == 'ne',
+                    onSelected: (_) => ref
+                        .read(appSettingsProvider.notifier)
+                        .setLocale(const Locale('ne')),
+                  ),
+                  TextButton(
+                    onPressed: _busy ? null : _complete,
+                    child: Text(l.onboardingSkip),
+                  ),
                 ],
+              ),
+            ),
+            ExcludeSemantics(
+              child: LinearProgressIndicator(
+                value: (_step + 1) / 2,
+                minHeight: 4,
               ),
             ),
             Expanded(
@@ -365,8 +366,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             padding: const EdgeInsets.symmetric(vertical: 16),
           ),
         ),
-        const SizedBox(height: 12),
-        TextButton(onPressed: _complete, child: Text(l.onboardingSkip)),
       ],
     );
   }
@@ -393,14 +392,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             height: 32,
             child: GestureDetector(
               onTap: () => _toggle(o),
-              child: Icon(
-                _selected.containsKey(o.key)
-                    ? Icons.location_on
-                    : Icons.circle_outlined,
-                color: _selected.containsKey(o.key)
-                    ? theme.colorScheme.tertiary
-                    : theme.colorScheme.secondary,
-                size: 32,
+              child: Semantics(
+                button: true,
+                label: o.displayName,
+                child: Icon(
+                  _selected.containsKey(o.key)
+                      ? Icons.location_on
+                      : Icons.circle_outlined,
+                  color: _selected.containsKey(o.key)
+                      ? theme.colorScheme.tertiary
+                      : theme.colorScheme.secondary,
+                  size: 32,
+                ),
               ),
             ),
           ),
@@ -411,7 +414,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Row(
             children: [
-              IconButton(onPressed: _back, icon: const Icon(Icons.arrow_back)),
+              IconButton(
+                onPressed: _back,
+                tooltip: l.onboardingBack,
+                icon: const Icon(Icons.arrow_back),
+              ),
               Expanded(
                 child: Text(
                   l.onboardingStepLocation,
@@ -435,9 +442,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               TextField(
                 controller: _searchController,
                 decoration: InputDecoration(
-                  hintText: l.searchHint,
                   labelText: l.searchHint,
-                  prefixIcon: const Icon(Icons.search),
                   suffixIcon: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -460,7 +465,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
               const SizedBox(height: 8),
               SizedBox(
-                height: 220,
+                height: (MediaQuery.of(context).size.height * 0.26).clamp(
+                  150.0,
+                  240.0,
+                ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: FlutterMap(
@@ -494,11 +502,32 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 ),
               if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    _error!,
-                    style: TextStyle(color: theme.colorScheme.error),
+                Container(
+                  margin: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.errorContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.error_outline,
+                        color: theme.colorScheme.onErrorContainer,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style: TextStyle(
+                            color: theme.colorScheme.onErrorContainer,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               if (_selected.isNotEmpty) ...[
@@ -554,19 +583,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         ),
         Padding(
           padding: const EdgeInsets.all(16),
-          child: SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: (_busy || _selected.isEmpty) ? null : _save,
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_results.isNotEmpty && _selected.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    l.onboardingSelectAreaHint,
+                    style: theme.textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: (_busy || _selected.isEmpty) ? null : _save,
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: Text(
+                    _selected.isEmpty
+                        ? l.onboardingSaveContinue
+                        : l.onboardingSaveAreas(_selected.length),
+                  ),
+                ),
               ),
-              child: Text(
-                _selected.isEmpty
-                    ? l.onboardingSaveContinue
-                    : l.onboardingSaveAreas(_selected.length),
-              ),
-            ),
+            ],
           ),
         ),
       ],

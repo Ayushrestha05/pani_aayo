@@ -167,7 +167,7 @@ void main() {
 
   testWidgets('language toggle updates copy live', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('नेपाली'));
+    await tester.tap(find.text('ने'));
     await tester.pumpAndSettle();
     expect(find.text('पानी आयोमा स्वागत छ!'), findsOneWidget);
     expect(find.text('Choose my area'), findsNothing);
