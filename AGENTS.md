@@ -7,14 +7,14 @@ the FastAPI `/v1/*` server in the sibling `nepal_water_distribution` repo
 
 ## Project Vault (Context Pointers)
 
-Consult `vault/` on demand rather than guessing conventions:
+Consult `pani_vault/` on demand rather than guessing conventions:
 
-- Before any architecture change: `vault/02-Architecture/App-Architecture.md`, `vault/05-Decisions/`
-- Before touching endpoints/models: `vault/02-Architecture/API-Contract.md`
-- Before touching screens/routes: `vault/03-Design/Screen-Architecture.md`, `vault/03-Design/Design-System.md`
-- Before changing offline storage: `vault/02-Architecture/Offline-Storage.md`
-- Before changing alerts: `vault/02-Architecture/Notifications-and-Alerts.md`
-- Feature specs: `vault/04-Features/Features.base` (`M01`–`M10`, cross-referencing backend `F01`–`F10`)
+- Before any architecture change: `pani_vault/02-Architecture/App-Architecture.md`, `pani_vault/05-Decisions/`
+- Before touching endpoints/models: `pani_vault/02-Architecture/API-Contract.md`
+- Before touching screens/routes: `pani_vault/03-Design/Screen-Architecture.md`, `pani_vault/03-Design/Design-System.md`
+- Before changing offline storage: `pani_vault/02-Architecture/Offline-Storage.md`
+- Before changing alerts: `pani_vault/02-Architecture/Notifications-and-Alerts.md`
+- Feature specs: `pani_vault/04-Features/Features.base` (`M01`–`M10`, cross-referencing backend `F01`–`F10`)
 
 ## Commands
 

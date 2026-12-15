@@ -32,7 +32,7 @@ repositories over Dio + sqflite, hand-written Riverpod providers, and a
 `StatefulShellRoute.indexedStack` 4-tab shell: **Home (My Water)** ·
 **Explore (Map & Search)** · **Notices & Helplines** · **Alerts & Settings**.
 
-See [`vault/00-Home.md`](vault/00-Home.md) for the knowledge base (roadmap,
+See [`pani_vault/00-Home.md`](pani_vault/00-Home.md) for the knowledge base (roadmap,
 API contract, offline schema, design system, features `M01`–`M10`, ADRs) and
 [`AGENTS.md`](AGENTS.md) for contributor/agent conventions.
 

@@ -9,7 +9,7 @@ date: 2026-12-14
 # ADR-002-: Handwritten Riverpod + Dio + sqflite
 
 ## Context
-See vault/02-Architecture and vault/01-Product/Vision-and-Roadmap.
+See pani_vault/02-Architecture and pani_vault/01-Product/Vision-and-Roadmap.
 
 ## Decision
 State, networking, and persistence are hand-written (Riverpod Notifier/AsyncNotifier, Dio, sqflite + SharedPreferences) with zero build_runner/codegen. Explicit models and SQL keep the scaffold auditable and dependency-light; revisit only if boilerplate measurably hurts.

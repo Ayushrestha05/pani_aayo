@@ -9,7 +9,7 @@ date: 2026-12-14
 # ADR-003-: Flutter Map (OSM)
 
 ## Context
-See vault/02-Architecture and vault/01-Product/Vision-and-Roadmap.
+See pani_vault/02-Architecture and pani_vault/01-Product/Vision-and-Roadmap.
 
 ## Decision
 Maps use flutter_map + latlong2 with OpenStreetMap tiles, matching the backend's OSM geocoding (same coordinates/names) and avoiding Google Maps keys/cost. Tile usage policy applies; swap tile URL/provider if needed.

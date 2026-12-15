@@ -11,7 +11,7 @@ Pani Aayo! gives every Kathmandu Valley household one trusted place to answer: *
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Phase 0 — Foundation** | Polyrepo scaffold, vault/docs, design system, Dio/sqflite/Riverpod/go_router core, EN/NE l10n, stubbed FCM | 🔄 In progress |
+| **Phase 0 — Foundation** | Polyrepo scaffold, pani_vault/docs, design system, Dio/sqflite/Riverpod/go_router core, EN/NE l10n, stubbed FCM | 🔄 In progress |
 | **Phase 1 — Core 4-Tab MVP** | Saved locations + next-water countdown, bilingual search + OSM nearby map, citizen notices & helplines, 1-tap crowd reports with offline queue, local lead-time reminders | ⏳ Planned |
 | **Phase 2 — Intelligence & Engagement** | Reliability Insights tab (`/v1/analytics/*`), home-screen widget (`home_widget`), production FCM wiring, background sync | ⏳ Planned |
 | **Phase 3 — Polish & Release** | Accessibility audit, Play/App Store pipeline, crash/performance telemetry | ⏳ Planned |
