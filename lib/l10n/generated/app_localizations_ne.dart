@@ -97,6 +97,24 @@ class AppLocalizationsNe extends AppLocalizations {
   String get useMyLocation => 'मेरो स्थान प्रयोग गर्नुहोस्';
 
   @override
+  String get locationServicesDisabled =>
+      'लोकेसन बन्द छ। डिभाइस लोकेसन अन गरेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get locationPermissionDenied => 'लोकेसन अनुमति अस्वीकार गरियो।';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'लोकेसन अनुमति स्थायी रूपमा अस्वीकार गरिएको छ। सेटिङहरूमा यसलाई सक्षम गर्नुहोस्।';
+
+  @override
+  String get locationUnavailable =>
+      'तपाईंको स्थान प्राप्त गर्न सकिएन। झ्याल नजिक वा बाहिर गएर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get openSettings => 'सेटिङहरू खोल्नुहोस्';
+
+  @override
   String get nearbyResults => 'नजिकका क्षेत्रहरू';
 
   @override

@@ -95,6 +95,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useMyLocation => 'Use my location';
 
   @override
+  String get locationServicesDisabled =>
+      'Location is turned off. Turn on device location and try again.';
+
+  @override
+  String get locationPermissionDenied => 'Location permission denied.';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'Location permission is permanently denied. Enable it in Settings.';
+
+  @override
+  String get locationUnavailable =>
+      'Could not get your location. Try again near a window or outdoors.';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
   String get nearbyResults => 'Nearby';
 
   @override
