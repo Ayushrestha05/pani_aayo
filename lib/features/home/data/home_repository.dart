@@ -1,12 +1,30 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_models.dart';
+import '../../../core/notifications/push_notification_service.dart';
 import '../../../core/storage/app_database.dart';
 import '../domain/saved_location.dart';
+
+/// Result of loading Home schedules, so the UI can show an accurate
+/// offline / last-synced / queued-reports banner.
+class HomeSchedulesResult {
+  const HomeSchedulesResult({
+    required this.rows,
+    this.isOffline = false,
+    this.lastSyncedAt,
+    this.pendingReportsCount = 0,
+  });
+  final List<ScheduleRow> rows;
+  final bool isOffline;
+  final DateTime? lastSyncedAt;
+  final int pendingReportsCount;
+}
 
 /// Offline-first: API first, sqflite cache on failure; reports queue offline.
 class HomeRepository {
@@ -14,6 +32,8 @@ class HomeRepository {
   final ApiClient _client;
   final AppDatabase _database;
   Database get _db => _database.db;
+
+  static const schedulesSyncKey = 'schedules_last_sync';
 
   Future<List<SavedLocation>> savedLocations() async {
     final rows = await _db.query('saved_locations', orderBy: 'created_at DESC');
@@ -28,7 +48,17 @@ class HomeRepository {
     await _db.delete('saved_locations', where: 'id = ?', whereArgs: [id]);
   }
 
+  /// Loads (and caches) schedules for one area; falls back to cache and
+  /// reports whether the fallback happened via [onOffline] is unnecessary —
+  /// prefer [schedulesForSavedLocations] which surfaces offline state.
   Future<List<ScheduleRow>> schedulesForArea(String areaQuery) async {
+    final result = await _fetchForArea(areaQuery);
+    return result.rows;
+  }
+
+  Future<({List<ScheduleRow> rows, bool isOffline})> _fetchForArea(
+    String areaQuery,
+  ) async {
     try {
       final data = await _client.get(
         '/v1/schedules/current',
@@ -38,10 +68,34 @@ class HomeRepository {
           .map((e) => ScheduleRow.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
       await _cacheRows(areaQuery, rows);
-      return rows;
+      await _database.setSyncStamp(schedulesSyncKey);
+      return (rows: rows, isOffline: false);
     } on ApiException {
-      return _cachedRows(areaQuery);
+      return (rows: await _cachedRows(areaQuery), isOffline: true);
     }
+  }
+
+  /// Aggregated, de-duplicated schedules for all saved locations.
+  Future<HomeSchedulesResult> schedulesForSavedLocations(
+    List<SavedLocation> saved,
+  ) async {
+    final byRowId = <int, ScheduleRow>{};
+    var anyOffline = false;
+    for (final loc in saved) {
+      final r = await _fetchForArea(loc.query);
+      if (r.isOffline) anyOffline = true;
+      for (final row in r.rows) {
+        byRowId.putIfAbsent(row.rowId, () => row);
+      }
+    }
+    return HomeSchedulesResult(
+      rows: byRowId.values.toList(),
+      // Banner shows when any area fell back to cache (fresh data for
+      // other areas may still be shown alongside it).
+      isOffline: saved.isNotEmpty && anyOffline,
+      lastSyncedAt: await _database.getSyncStamp(schedulesSyncKey),
+      pendingReportsCount: await pendingReportsCount(),
+    );
   }
 
   Future<void> _cacheRows(String areaQuery, List<ScheduleRow> rows) async {
@@ -75,7 +129,12 @@ class HomeRepository {
         .toList();
   }
 
-  /// Returns true if sent now, false if queued offline.
+  Future<int> pendingReportsCount() async {
+    final rows = await _db.query('pending_tap_reports', columns: ['id']);
+    return rows.length;
+  }
+
+  /// Returns true if sent now, false if queued (offline **or** HTTP 429).
   Future<bool> reportTap({
     required String branch,
     required String area,
@@ -94,15 +153,17 @@ class HomeRepository {
       await _client.post('/v1/reports', payload);
       return true;
     } on ApiException catch (e) {
-      if (e.isRateLimited) rethrow;
-      await _db.insert('pending_tap_reports', {
-        'branch': branch,
-        'area': area,
-        'zone': zone,
-        'status': status.apiValue,
-        'note': note,
-      });
-      return false;
+      if (e.isOffline || e.isRateLimited) {
+        await _db.insert('pending_tap_reports', {
+          'branch': branch,
+          'area': area,
+          'zone': zone,
+          'status': status.apiValue,
+          'note': note,
+        });
+        return false;
+      }
+      rethrow;
     }
   }
 
@@ -125,8 +186,7 @@ class HomeRepository {
         );
         sent++;
       } on ApiException catch (e) {
-        if (e.isRateLimited) break;
-        if (e.isOffline) break;
+        if (e.isRateLimited || e.isOffline) break;
       }
     }
     return sent;
@@ -144,13 +204,23 @@ final savedLocationsProvider = FutureProvider<List<SavedLocation>>((ref) async {
   return ref.watch(homeRepositoryProvider).savedLocations();
 });
 
-final homeSchedulesProvider = FutureProvider<List<ScheduleRow>>((ref) async {
+final homeSchedulesProvider = FutureProvider<HomeSchedulesResult>((ref) async {
   final repo = ref.watch(homeRepositoryProvider);
   final saved = await ref.watch(savedLocationsProvider.future);
-  final all = <ScheduleRow>[];
-  for (final loc in saved) {
-    all.addAll(await repo.schedulesForArea(loc.query));
-  }
+  final result = await repo.schedulesForSavedLocations(saved);
   await repo.syncPendingReports();
-  return all;
+  final pending = await repo.pendingReportsCount();
+  final enriched = HomeSchedulesResult(
+    rows: result.rows,
+    isOffline: result.isOffline,
+    lastSyncedAt: result.lastSyncedAt,
+    pendingReportsCount: pending,
+  );
+  unawaited(
+    ref.read(reminderCoordinatorProvider).reschedule(rows: enriched.rows),
+  );
+  debugPrint(
+    '[home] loaded ${enriched.rows.length} rows offline=${enriched.isOffline}',
+  );
+  return enriched;
 });

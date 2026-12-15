@@ -122,5 +122,94 @@
       }
     }
   },
-  "removeArea": "Remove"
+  "removeArea": "Remove",
+  "countdownUntilWater": "{duration} until water",
+  "countdownFlowingUntil": "Flowing now · ends in {duration}",
+  "tomorrow": "Tomorrow",
+  "offlineLastSynced": "Offline — showing saved data from {time}",
+  "reportsQueuedCount": "{count} report(s) queued to sync",
+  "syncNow": "Sync now",
+  "manageSavedAreas": "Manage saved areas",
+  "areaRemoved": "Area removed.",
+  "undo": "Undo",
+  "allBranches": "All branches",
+  "allCategories": "All categories",
+  "relevantOnly": "Relevant only",
+  "waterReminders": "Water reminders",
+  "waterRemindersHint": "Get a nudge before water reaches your tap.",
+  "reminder15Min": "15 min before",
+  "reminder1Hour": "1 hour before",
+  "reminderEveningBefore": "Evening before (8 PM)",
+  "waterReminderTitle": "Water soon in {area}",
+  "waterReminderBody": "{date} · {time}",
+  "openOriginalNotice": "Open original notice",
+  "couldNotOpenLink": "Could not open that link.",
+  "couldNotCall": "Could not start the call.",
+  "tapMapHint": "Tap the map to search that spot",
+  "viewSchedule": "View schedule",
+  "alreadySaved": "Saved",
+  "saveToMyWater": "Save to My Water",
+  "verificationStatus": "Status: {status}",
+  "contact": "Contact",
+  "noSavedAreasManageHint": "Tap Manage to remove saved areas.",
+  "lastSynced": "Last synced {time}",
+  "@countdownUntilWater": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownFlowingUntil": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@offlineLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@reportsQueuedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@waterReminderTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterReminderBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@verificationStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -273,4 +273,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeArea => 'Remove';
+
+  @override
+  String countdownUntilWater(String duration) {
+    return '$duration until water';
+  }
+
+  @override
+  String countdownFlowingUntil(String duration) {
+    return 'Flowing now · ends in $duration';
+  }
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String offlineLastSynced(String time) {
+    return 'Offline — showing saved data from $time';
+  }
+
+  @override
+  String reportsQueuedCount(int count) {
+    return '$count report(s) queued to sync';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get manageSavedAreas => 'Manage saved areas';
+
+  @override
+  String get areaRemoved => 'Area removed.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get allBranches => 'All branches';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get relevantOnly => 'Relevant only';
+
+  @override
+  String get waterReminders => 'Water reminders';
+
+  @override
+  String get waterRemindersHint => 'Get a nudge before water reaches your tap.';
+
+  @override
+  String get reminder15Min => '15 min before';
+
+  @override
+  String get reminder1Hour => '1 hour before';
+
+  @override
+  String get reminderEveningBefore => 'Evening before (8 PM)';
+
+  @override
+  String waterReminderTitle(String area) {
+    return 'Water soon in $area';
+  }
+
+  @override
+  String waterReminderBody(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String get openOriginalNotice => 'Open original notice';
+
+  @override
+  String get couldNotOpenLink => 'Could not open that link.';
+
+  @override
+  String get couldNotCall => 'Could not start the call.';
+
+  @override
+  String get tapMapHint => 'Tap the map to search that spot';
+
+  @override
+  String get viewSchedule => 'View schedule';
+
+  @override
+  String get alreadySaved => 'Saved';
+
+  @override
+  String get saveToMyWater => 'Save to My Water';
+
+  @override
+  String verificationStatus(String status) {
+    return 'Status: $status';
+  }
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get noSavedAreasManageHint => 'Tap Manage to remove saved areas.';
+
+  @override
+  String lastSynced(String time) {
+    return 'Last synced $time';
+  }
 }

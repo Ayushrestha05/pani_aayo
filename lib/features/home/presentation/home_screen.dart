@@ -1,13 +1,19 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/network/api_models.dart';
+import '../../../core/notifications/push_notification_service.dart';
 import '../../../core/storage/preferences_service.dart';
+import '../../../core/sync/sync_service.dart';
 import '../../../core/theme/semantic_colors.dart';
 import '../../../core/utils/date_formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/home_repository.dart';
+import '../domain/saved_location.dart';
 
 String _paired(AppSettings s, SupplyWindow w) => PaniDateFormatters.paired(
   bsDate: w.bsDate,
@@ -16,16 +22,17 @@ String _paired(AppSettings s, SupplyWindow w) => PaniDateFormatters.paired(
   devanagariDigits: s.useDevanagariDigits,
 );
 
-class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+String _windowTime(SupplyWindow w) =>
+    [w.startAt, w.endAt ?? ''].where((e) => e.isNotEmpty).join(' – ');
 
-  Future<void> _report(
-    BuildContext context,
-    WidgetRef ref,
-    ScheduleRow row,
-    TapStatus status,
-  ) async {
-    final l = AppLocalizations.of(context)!;
+Future<void> reportTap(
+  BuildContext context,
+  WidgetRef ref,
+  ScheduleRow row,
+  TapStatus status,
+) async {
+  final l = AppLocalizations.of(context)!;
+  try {
     final sent = await ref
         .read(homeRepositoryProvider)
         .reportTap(
@@ -38,15 +45,143 @@ class HomeScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(sent ? l.reportSubmitted : l.reportQueued)),
     );
-    ref.invalidate(homeSchedulesProvider);
+  } catch (_) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+    return;
   }
+  ref.invalidate(pendingReportsCountProvider);
+  ref.invalidate(homeSchedulesProvider);
+}
+
+class TapReportButtons extends ConsumerWidget {
+  const TapReportButtons({super.key, required this.row, this.compact = false});
+  final ScheduleRow row;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final semantic = Theme.of(context).pani;
+    final flowing = FilledButton.tonalIcon(
+      onPressed: () => reportTap(context, ref, row, TapStatus.waterFlowing),
+      icon: const Icon(Icons.water_drop, size: 18),
+      label: Text(l.reportWaterFlowing),
+      style: FilledButton.styleFrom(
+        foregroundColor: semantic.waterFlowing,
+        visualDensity: compact ? VisualDensity.compact : null,
+      ),
+    );
+    final dry = FilledButton.tonalIcon(
+      onPressed: () => reportTap(context, ref, row, TapStatus.dryTap),
+      icon: const Icon(Icons.water_drop_outlined, size: 18),
+      label: Text(l.reportDryTap),
+      style: FilledButton.styleFrom(
+        foregroundColor: semantic.dryTap,
+        visualDensity: compact ? VisualDensity.compact : null,
+      ),
+    );
+    return Wrap(spacing: 8, runSpacing: 8, children: [flowing, dry]);
+  }
+}
+
+class HomeScreen extends ConsumerStatefulWidget {
+  const HomeScreen({super.key});
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  Timer? _timer;
+  DateTime _now = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 60), (_) {
+      if (mounted) setState(() => _now = DateTime.now());
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    ref.invalidate(savedLocationsProvider);
+    ref.invalidate(homeSchedulesProvider);
+    ref.invalidate(pendingReportsCountProvider);
+    try {
+      await ref.read(homeSchedulesProvider.future);
+    } catch (_) {}
+  }
+
+  Future<void> _removeSaved(BuildContext context, SavedLocation loc) async {
+    final l = AppLocalizations.of(context)!;
+    await ref.read(homeRepositoryProvider).removeLocation(loc.id!);
+    ref.invalidate(savedLocationsProvider);
+    ref.invalidate(homeSchedulesProvider);
+    ref.invalidate(pendingReportsCountProvider);
+    unawaited(ref.read(reminderCoordinatorProvider).reschedule());
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${loc.query} — ${l.areaRemoved}'),
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () async {
+            await ref.read(homeRepositoryProvider).saveLocation(loc);
+            ref.invalidate(savedLocationsProvider);
+            ref.invalidate(homeSchedulesProvider);
+          },
+        ),
+      ),
+    );
+  }
+
+  void _showManageSheet(BuildContext context, List<SavedLocation> saved) {
+    final l = AppLocalizations.of(context)!;
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            l.manageSavedAreas,
+            style: Theme.of(sheetContext).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          ...saved.map(
+            (loc) => ListTile(
+              leading: const Icon(Icons.place_outlined),
+              title: Text(loc.query),
+              subtitle: Text(loc.branch),
+              trailing: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l.removeArea,
+                onPressed: () {
+                  Navigator.of(sheetContext).pop();
+                  _removeSaved(context, loc);
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final settings = ref.watch(appSettingsProvider);
     final schedules = ref.watch(homeSchedulesProvider);
-    final saved = ref.watch(savedLocationsProvider);
+    final saved =
+        ref.watch(savedLocationsProvider).value ?? const <SavedLocation>[];
     return Scaffold(
       appBar: AppBar(
         title: Text(l.homeTitle),
@@ -54,21 +189,17 @@ class HomeScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: l.retry,
-            onPressed: () {
-              ref.invalidate(savedLocationsProvider);
-              ref.invalidate(homeSchedulesProvider);
-            },
+            onPressed: _refresh,
           ),
         ],
       ),
       body: schedules.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => _ErrorState(
-          message: l.errorGeneric,
-          onRetry: () => ref.invalidate(homeSchedulesProvider),
-        ),
-        data: (rows) {
-          if (saved.value?.isEmpty ?? true) {
+        error: (e, _) =>
+            _ErrorState(message: l.errorGeneric, onRetry: _refresh),
+        data: (result) {
+          final rows = result.rows;
+          if (saved.isEmpty) {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -93,94 +224,278 @@ class HomeScreen extends ConsumerWidget {
               ),
             );
           }
-          final withWindow = rows.where((r) => r.nextWindow != null).toList()
-            ..sort(
-              (a, b) => a.nextWindow!.adDate.compareTo(b.nextWindow!.adDate),
-            );
-          final next = withWindow.isEmpty ? null : withWindow.first;
-          final semantic = Theme.of(context).extension<PaniSemanticColors>();
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              if (next != null) ...[
-                Card(
-                  color: Theme.of(context).colorScheme.primaryContainer,
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.nextWater,
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          next.areas,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _paired(settings, next.nextWindow!),
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(
-                                color: semantic?.waterFlowing,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
-                        if (next.timeRaw.isNotEmpty) Text(next.timeRaw),
-                      ],
+          final soonest = PaniDateFormatters.soonestWindow(rows, now: _now);
+          final semantic = Theme.of(context).pani;
+          return RefreshIndicator(
+            onRefresh: _refresh,
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (result.isOffline)
+                  _StatusBanner(
+                    icon: Icons.cloud_off_outlined,
+                    color: semantic.disruptionWarning,
+                    text: result.lastSyncedAt == null
+                        ? l.offlineCached
+                        : l.offlineLastSynced(
+                            PaniDateFormatters.maybeDevanagari(
+                              _formatTime(result.lastSyncedAt!),
+                              use: settings.useDevanagariDigits,
+                            ),
+                          ),
+                  ),
+                if (result.pendingReportsCount > 0) ...[
+                  if (result.isOffline) const SizedBox(height: 8),
+                  _StatusBanner(
+                    icon: Icons.sync_problem_outlined,
+                    color: Theme.of(context).colorScheme.primary,
+                    text: l.reportsQueuedCount(result.pendingReportsCount),
+                    action: TextButton(
+                      onPressed: () async {
+                        await ref
+                            .read(homeRepositoryProvider)
+                            .syncPendingReports();
+                        ref.invalidate(pendingReportsCountProvider);
+                        ref.invalidate(homeSchedulesProvider);
+                      },
+                      child: Text(l.syncNow),
+                    ),
+                  ),
+                ],
+                if (soonest != null) ...[
+                  const SizedBox(height: 12),
+                  _CountdownHero(
+                    row: soonest.row,
+                    window: soonest.window,
+                    now: _now,
+                    settings: settings,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l.savedAreas,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => _showManageSheet(context, saved),
+                      icon: const Icon(Icons.tune),
+                      label: Text(l.manageSavedAreas),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                SizedBox(
+                  height: 40,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: saved.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
+                    itemBuilder: (_, i) {
+                      final loc = saved[i];
+                      return Chip(
+                        label: Text(loc.query),
+                        deleteIcon: const Icon(Icons.close, size: 16),
+                        onDeleted: loc.id == null
+                            ? null
+                            : () => _removeSaved(context, loc),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ...rows.map(
+                  (row) => Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ListTile(
+                            title: Text(row.areas),
+                            subtitle: Text(
+                              [
+                                '${row.branch}${row.zone.isEmpty ? '' : ' · ${row.zone}'}',
+                                if (row.nextWindow != null)
+                                  _paired(settings, row.nextWindow!),
+                                if (row.timeRaw.isNotEmpty) row.timeRaw,
+                                l.crowdReports(
+                                  row.crowdReports6h.waterFlowing,
+                                  row.crowdReports6h.dryTap,
+                                ),
+                              ].join('\n'),
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () =>
+                                context.push('/home/schedule/${row.rowId}'),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: TapReportButtons(row: row, compact: true),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                if (rows.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 24),
+                    child: Text(
+                      l.noUpcomingWindow,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
               ],
-              Text(
-                l.savedAreas,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 8),
-              ...rows.map(
-                (row) => Card(
-                  child: ListTile(
-                    title: Text(row.areas),
-                    subtitle: Text(
-                      [
-                        if (row.nextWindow != null)
-                          _paired(settings, row.nextWindow!),
-                        if (row.timeRaw.isNotEmpty) row.timeRaw,
-                        l.crowdReports(
-                          row.crowdReports6h.waterFlowing,
-                          row.crowdReports6h.dryTap,
-                        ),
-                      ].join('\n'),
-                    ),
-                    trailing: PopupMenuButton<TapStatus>(
-                      icon: const Icon(Icons.more_vert),
-                      onSelected: (s) => _report(context, ref, row, s),
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: TapStatus.waterFlowing,
-                          child: Text(l.reportWaterFlowing),
-                        ),
-                        PopupMenuItem(
-                          value: TapStatus.dryTap,
-                          child: Text(l.reportDryTap),
-                        ),
-                      ],
-                    ),
-                    onTap: () => context.push('/home/schedule/${row.rowId}'),
-                  ),
-                ),
-              ),
-              if (rows.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 24),
-                  child: Text(l.noUpcomingWindow, textAlign: TextAlign.center),
-                ),
-            ],
+            ),
           );
         },
+      ),
+    );
+  }
+}
+
+String _formatTime(DateTime t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+class _StatusBanner extends StatelessWidget {
+  const _StatusBanner({
+    required this.icon,
+    required this.color,
+    required this.text,
+    this.action,
+  });
+  final IconData icon;
+  final Color color;
+  final String text;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: color),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(text, style: Theme.of(context).textTheme.bodySmall),
+            ),
+            ?action,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CountdownHero extends StatelessWidget {
+  const _CountdownHero({
+    required this.row,
+    required this.window,
+    required this.now,
+    required this.settings,
+  });
+  final ScheduleRow row;
+  final SupplyWindow window;
+  final DateTime now;
+  final AppSettings settings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final semantic = Theme.of(context).pani;
+    final status = PaniDateFormatters.formatCountdown(now, window);
+    final dev = settings.useDevanagariDigits;
+    final String statusText;
+    final bool flowing = status.kind == CountdownKind.flowingNow;
+    statusText = switch (status.kind) {
+      CountdownKind.flowingNow =>
+        status.untilEnd == null
+            ? l.waterFlowingNow
+            : l.countdownFlowingUntil(
+                PaniDateFormatters.formatDuration(
+                  status.untilEnd!,
+                  devanagariDigits: dev,
+                ),
+              ),
+      CountdownKind.upcoming => l.countdownUntilWater(
+        PaniDateFormatters.formatDuration(
+          status.untilStart!,
+          devanagariDigits: dev,
+        ),
+      ),
+      CountdownKind.passed => l.noUpcomingWindow,
+      CountdownKind.unknown => l.nextWater,
+    };
+    return Card(
+      color: Theme.of(context).colorScheme.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  flowing ? Icons.water_drop : Icons.schedule,
+                  size: 18,
+                  color: semantic.waterFlowing,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    statusText,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: semantic.waterFlowing,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                if (flowing)
+                  Chip(
+                    avatar: Icon(
+                      Icons.verified,
+                      size: 16,
+                      color: semantic.verifiedBadge,
+                    ),
+                    label: Text(l.waterFlowingNow),
+                    visualDensity: VisualDensity.compact,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(row.areas, style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 4),
+            Text('${row.branch}${row.zone.isEmpty ? '' : ' · ${row.zone}'}'),
+            const SizedBox(height: 8),
+            Text(
+              _paired(settings, window),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (_windowTime(window).isNotEmpty || row.timeRaw.isNotEmpty)
+              Text(
+                _windowTime(window).isEmpty ? row.timeRaw : _windowTime(window),
+              ),
+            const SizedBox(height: 4),
+            Text(
+              l.crowdReports(
+                row.crowdReports6h.waterFlowing,
+                row.crowdReports6h.dryTap,
+              ),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            TapReportButtons(row: row),
+          ],
+        ),
       ),
     );
   }
@@ -194,34 +509,91 @@ class ScheduleDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final settings = ref.watch(appSettingsProvider);
-    final rows = ref.watch(homeSchedulesProvider).value ?? const [];
+    final rows =
+        ref.watch(homeSchedulesProvider).value?.rows ?? const <ScheduleRow>[];
     ScheduleRow? row;
     for (final r in rows) {
       if ('${r.rowId}' == rowId) row = r;
     }
+    final semantic = Theme.of(context).pani;
+    final detail = row;
     return Scaffold(
       appBar: AppBar(title: Text(l.scheduleDetail)),
-      body: row == null
+      body: detail == null
           ? Center(child: Text(l.noUpcomingWindow))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(row.areas, style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  detail.areas,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${detail.branch}${detail.zone.isEmpty ? '' : ' · ${detail.zone}'}',
+                ),
                 const SizedBox(height: 8),
-                Text('${row.branch} · ${row.zone}'),
-                const SizedBox(height: 8),
-                if (row.timeRaw.isNotEmpty) Text(row.timeRaw),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    Chip(
+                      avatar: Icon(
+                        Icons.verified_outlined,
+                        size: 16,
+                        color: semantic.verifiedBadge,
+                      ),
+                      label: Text(
+                        l.verificationStatus(detail.verificationStatus),
+                      ),
+                    ),
+                    Chip(
+                      label: Text(
+                        l.crowdReports(
+                          detail.crowdReports6h.waterFlowing,
+                          detail.crowdReports6h.dryTap,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TapReportButtons(row: detail),
+                if (detail.contactPhone.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  ListTile(
+                    leading: const Icon(Icons.call_outlined),
+                    title: Text(l.contact),
+                    subtitle: Text(
+                      [
+                        if (detail.contactName.isNotEmpty) detail.contactName,
+                        detail.contactPhone,
+                      ].join(' · '),
+                    ),
+                    onTap: () async {
+                      final ok = await launchUrl(
+                        Uri.parse('tel:${detail.contactPhone}'),
+                      );
+                      if (!ok && context.mounted) {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(l.couldNotCall)));
+                      }
+                    },
+                  ),
+                ],
+                if (detail.remarks.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(detail.remarks),
+                ],
                 const SizedBox(height: 16),
-                ...row.upcomingWindows.map(
+                ...detail.upcomingWindows.map(
                   (w) => ListTile(
                     leading: const Icon(Icons.water_drop_outlined),
                     title: Text(_paired(settings, w)),
                     subtitle: Text(
-                      [
-                        w.startAt,
-                        w.endAt ?? '',
-                      ].where((e) => e.isNotEmpty).join(' – '),
+                      _windowTime(w).isEmpty ? detail.timeRaw : _windowTime(w),
                     ),
+                    trailing: Text(w.weekday),
                   ),
                 ),
               ],

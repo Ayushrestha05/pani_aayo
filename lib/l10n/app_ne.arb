@@ -122,5 +122,94 @@
       }
     }
   },
-  "removeArea": "हटाउनुहोस्"
+  "removeArea": "हटाउनुहोस्",
+  "countdownUntilWater": "पानी आउन {duration} बाँकी",
+  "countdownFlowingUntil": "अहिले पानी आइरहेको छ · {duration} मा सकिन्छ",
+  "tomorrow": "भोलि",
+  "offlineLastSynced": "अफलाइन — {time} को सेभ गरिएको डेटा देखाइँदैछ",
+  "reportsQueuedCount": "{count} रिपोर्ट सिङ्कका लागि क्युमा छन्",
+  "syncNow": "अहिले सिङ्क गर्नुहोस्",
+  "manageSavedAreas": "सेभ गरिएका क्षेत्रहरू व्यवस्थापन गर्नुहोस्",
+  "areaRemoved": "क्षेत्र हटाइयो।",
+  "undo": "पूर्ववत् गर्नुहोस्",
+  "allBranches": "सबै शाखाहरू",
+  "allCategories": "सबै वर्गहरू",
+  "relevantOnly": "सान्दर्भिक मात्र",
+  "waterReminders": "पानी रिमाइन्डरहरू",
+  "waterRemindersHint": "धारामा पानी आउनु अघि सम्झाइदिनेछ।",
+  "reminder15Min": "१५ मिनेट पहिले",
+  "reminder1Hour": "१ घण्टा पहिले",
+  "reminderEveningBefore": "अघिल्लो साँझ (८ बजे)",
+  "waterReminderTitle": "{area} मा चाँडै पानी",
+  "waterReminderBody": "{date} · {time}",
+  "openOriginalNotice": "मूल सूचना खोल्नुहोस्",
+  "couldNotOpenLink": "त्यो लिङ्क खोल्न सकिएन।",
+  "couldNotCall": "कल सुरु गर्न सकिएन।",
+  "tapMapHint": "त्यो स्थान खोज्न नक्सामा थिच्नुहोस्",
+  "viewSchedule": "तालिका हेर्नुहोस्",
+  "alreadySaved": "सेभ गरिएको",
+  "saveToMyWater": "मेरो पानीमा सेभ गर्नुहोस्",
+  "verificationStatus": "स्थिति: {status}",
+  "contact": "सम्पर्क",
+  "noSavedAreasManageHint": "क्षेत्रहरू हटाउन व्यवस्थापन थिच्नुहोस्।",
+  "lastSynced": "अन्तिम सिङ्क {time}",
+  "@countdownUntilWater": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownFlowingUntil": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@offlineLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@reportsQueuedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@waterReminderTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterReminderBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@verificationStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

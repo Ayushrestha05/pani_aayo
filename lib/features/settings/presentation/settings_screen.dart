@@ -1,9 +1,17 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/notifications/push_notification_service.dart';
+import '../../home/data/home_repository.dart' show homeSchedulesProvider;
 import '../../../core/storage/preferences_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
+
+Future<void> _reschedule(WidgetRef ref) async {
+  final rows = ref.read(homeSchedulesProvider).value?.rows ?? const [];
+  await ref.read(reminderCoordinatorProvider).reschedule(rows: rows);
+}
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -75,24 +83,45 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: controller.setUseDevanagariDigits,
           ),
           const Divider(),
-          Text(l.alertLeadTime, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          DropdownButton<int>(
-            value: settings.leadMinutes,
-            items: [15, 60, 1440]
-                .map(
-                  (m) =>
-                      DropdownMenuItem(value: m, child: Text(l.leadMinutes(m))),
-                )
-                .toList(),
-            onChanged: (v) {
-              if (v != null) controller.setLeadMinutes(v);
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.waterReminders),
+            subtitle: Text(l.waterRemindersHint),
+            value: settings.remindersEnabled,
+            onChanged: (v) async {
+              await controller.setRemindersEnabled(v);
+              if (v) {
+                await ref
+                    .read(localReminderServiceProvider)
+                    .requestPermission();
+              }
+              await _reschedule(ref);
             },
           ),
-          const Divider(),
-          Text('${l.apiBaseUrl}: ${ref.watch(apiBaseUrlProvider)}'),
-          const SizedBox(height: 8),
-          _ApiOverrideField(initial: settings.apiBaseUrlOverride ?? ''),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final preset in ReminderPreset.values)
+                FilterChip(
+                  label: Text(switch (preset) {
+                    ReminderPreset.fifteenMin => l.reminder15Min,
+                    ReminderPreset.oneHour => l.reminder1Hour,
+                    ReminderPreset.eveningBefore => l.reminderEveningBefore,
+                  }),
+                  selected: settings.reminderPresets.contains(preset),
+                  onSelected: (_) async {
+                    await controller.toggleReminderPreset(preset);
+                    await _reschedule(ref);
+                  },
+                ),
+            ],
+          ),
+          if (kDebugMode) ...[
+            const Divider(),
+            Text('${l.apiBaseUrl}: ${ref.watch(apiBaseUrlProvider)}'),
+            const SizedBox(height: 8),
+            _ApiOverrideField(initial: settings.apiBaseUrlOverride ?? ''),
+          ],
         ],
       ),
     );

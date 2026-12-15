@@ -586,6 +586,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get removeArea;
+
+  /// No description provided for @countdownUntilWater.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} until water'**
+  String countdownUntilWater(String duration);
+
+  /// No description provided for @countdownFlowingUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowing now · ends in {duration}'**
+  String countdownFlowingUntil(String duration);
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @offlineLastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing saved data from {time}'**
+  String offlineLastSynced(String time);
+
+  /// No description provided for @reportsQueuedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} report(s) queued to sync'**
+  String reportsQueuedCount(int count);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @manageSavedAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage saved areas'**
+  String get manageSavedAreas;
+
+  /// No description provided for @areaRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Area removed.'**
+  String get areaRemoved;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @allBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'All branches'**
+  String get allBranches;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
+
+  /// No description provided for @relevantOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Relevant only'**
+  String get relevantOnly;
+
+  /// No description provided for @waterReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Water reminders'**
+  String get waterReminders;
+
+  /// No description provided for @waterRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a nudge before water reaches your tap.'**
+  String get waterRemindersHint;
+
+  /// No description provided for @reminder15Min.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min before'**
+  String get reminder15Min;
+
+  /// No description provided for @reminder1Hour.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour before'**
+  String get reminder1Hour;
+
+  /// No description provided for @reminderEveningBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening before (8 PM)'**
+  String get reminderEveningBefore;
+
+  /// No description provided for @waterReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water soon in {area}'**
+  String waterReminderTitle(String area);
+
+  /// No description provided for @waterReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time}'**
+  String waterReminderBody(String date, String time);
+
+  /// No description provided for @openOriginalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open original notice'**
+  String get openOriginalNotice;
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open that link.'**
+  String get couldNotOpenLink;
+
+  /// No description provided for @couldNotCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the call.'**
+  String get couldNotCall;
+
+  /// No description provided for @tapMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to search that spot'**
+  String get tapMapHint;
+
+  /// No description provided for @viewSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'View schedule'**
+  String get viewSchedule;
+
+  /// No description provided for @alreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get alreadySaved;
+
+  /// No description provided for @saveToMyWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to My Water'**
+  String get saveToMyWater;
+
+  /// No description provided for @verificationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}'**
+  String verificationStatus(String status);
+
+  /// No description provided for @contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contact;
+
+  /// No description provided for @noSavedAreasManageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Manage to remove saved areas.'**
+  String get noSavedAreasManageHint;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String lastSynced(String time);
 }
 
 class _AppLocalizationsDelegate

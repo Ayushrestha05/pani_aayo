@@ -85,7 +85,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                         builder: (context, ref, _) {
                           final l = AppLocalizations.of(context)!;
                           final notices =
-                              ref.watch(noticesProvider).value ?? const [];
+                              ref.watch(noticesProvider).value?.items ??
+                              const [];
                           for (final n in notices) {
                             if ('${n.id}' == id) {
                               return NoticeDetailScreen(notice: n);

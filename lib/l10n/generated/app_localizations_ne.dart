@@ -276,4 +276,111 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get removeArea => 'हटाउनुहोस्';
+
+  @override
+  String countdownUntilWater(String duration) {
+    return 'पानी आउन $duration बाँकी';
+  }
+
+  @override
+  String countdownFlowingUntil(String duration) {
+    return 'अहिले पानी आइरहेको छ · $duration मा सकिन्छ';
+  }
+
+  @override
+  String get tomorrow => 'भोलि';
+
+  @override
+  String offlineLastSynced(String time) {
+    return 'अफलाइन — $time को सेभ गरिएको डेटा देखाइँदैछ';
+  }
+
+  @override
+  String reportsQueuedCount(int count) {
+    return '$count रिपोर्ट सिङ्कका लागि क्युमा छन्';
+  }
+
+  @override
+  String get syncNow => 'अहिले सिङ्क गर्नुहोस्';
+
+  @override
+  String get manageSavedAreas => 'सेभ गरिएका क्षेत्रहरू व्यवस्थापन गर्नुहोस्';
+
+  @override
+  String get areaRemoved => 'क्षेत्र हटाइयो।';
+
+  @override
+  String get undo => 'पूर्ववत् गर्नुहोस्';
+
+  @override
+  String get allBranches => 'सबै शाखाहरू';
+
+  @override
+  String get allCategories => 'सबै वर्गहरू';
+
+  @override
+  String get relevantOnly => 'सान्दर्भिक मात्र';
+
+  @override
+  String get waterReminders => 'पानी रिमाइन्डरहरू';
+
+  @override
+  String get waterRemindersHint => 'धारामा पानी आउनु अघि सम्झाइदिनेछ।';
+
+  @override
+  String get reminder15Min => '१५ मिनेट पहिले';
+
+  @override
+  String get reminder1Hour => '१ घण्टा पहिले';
+
+  @override
+  String get reminderEveningBefore => 'अघिल्लो साँझ (८ बजे)';
+
+  @override
+  String waterReminderTitle(String area) {
+    return '$area मा चाँडै पानी';
+  }
+
+  @override
+  String waterReminderBody(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String get openOriginalNotice => 'मूल सूचना खोल्नुहोस्';
+
+  @override
+  String get couldNotOpenLink => 'त्यो लिङ्क खोल्न सकिएन।';
+
+  @override
+  String get couldNotCall => 'कल सुरु गर्न सकिएन।';
+
+  @override
+  String get tapMapHint => 'त्यो स्थान खोज्न नक्सामा थिच्नुहोस्';
+
+  @override
+  String get viewSchedule => 'तालिका हेर्नुहोस्';
+
+  @override
+  String get alreadySaved => 'सेभ गरिएको';
+
+  @override
+  String get saveToMyWater => 'मेरो पानीमा सेभ गर्नुहोस्';
+
+  @override
+  String verificationStatus(String status) {
+    return 'स्थिति: $status';
+  }
+
+  @override
+  String get contact => 'सम्पर्क';
+
+  @override
+  String get noSavedAreasManageHint =>
+      'क्षेत्रहरू हटाउन व्यवस्थापन थिच्नुहोस्।';
+
+  @override
+  String lastSynced(String time) {
+    return 'अन्तिम सिङ्क $time';
+  }
 }
