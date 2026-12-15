@@ -4,7 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/notifications/push_notification_service.dart';
-import '../../home/data/home_repository.dart' show homeSchedulesProvider;
+import '../../home/data/home_repository.dart'
+    show homeSchedulesProvider, savedLocationsProvider;
+import '../../../core/notifications/fcm_push_notification_service.dart'
+    show firebaseAvailableProvider;
+import '../data/subscriptions_repository.dart';
 import '../../../core/storage/preferences_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
@@ -116,6 +120,13 @@ class SettingsScreen extends ConsumerWidget {
                 ),
             ],
           ),
+          const Divider(),
+          Text(
+            l.pushAlertsSaved,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          const _SubscriptionsSection(),
           if (kDebugMode) ...[
             const Divider(),
             Text('${l.apiBaseUrl}: ${ref.watch(apiBaseUrlProvider)}'),
@@ -165,6 +176,92 @@ class _ApiOverrideFieldState extends ConsumerState<_ApiOverrideField> {
               .read(appSettingsProvider.notifier)
               .setApiBaseUrlOverride(_controller.text),
           child: Text(l.saveArea),
+        ),
+      ],
+    );
+  }
+}
+
+class _SubscriptionsSection extends ConsumerWidget {
+  const _SubscriptionsSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final firebaseAvailable = ref.watch(firebaseAvailableProvider);
+    final saved = ref.watch(savedLocationsProvider).value ?? const [];
+    final active = ref.watch(alertSubscriptionsProvider).value ?? const [];
+    bool isOn(String branch, String query) =>
+        active.any((s) => s.branch == branch && s.areaQuery == query);
+
+    Future<void> toggle(dynamic loc, bool on) async {
+      final repo = ref.read(subscriptionsRepositoryProvider);
+      try {
+        if (on) {
+          await repo.subscribeFor(loc);
+        } else {
+          await repo.unsubscribeFor(loc);
+        }
+        ref.invalidate(alertSubscriptionsProvider);
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              on
+                  ? l.subscriptionSubscribed(loc.query)
+                  : l.subscriptionUnsubscribed,
+            ),
+          ),
+        );
+      } on ApiException catch (e) {
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              e.isRateLimited ? l.subscriptionRateLimited : l.errorGeneric,
+            ),
+          ),
+        );
+        ref.invalidate(alertSubscriptionsProvider);
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (!firebaseAvailable)
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.info_outline, size: 18),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l.pushStubModeNotice,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (saved.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(l.noSavedAreasHint),
+          ),
+        ...saved.map(
+          (loc) => SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.pushSubscribeFor(loc.query)),
+            subtitle: Text(loc.branch),
+            value: isOn(loc.branch, loc.query),
+            onChanged: (v) => toggle(loc, v),
+          ),
         ),
       ],
     );

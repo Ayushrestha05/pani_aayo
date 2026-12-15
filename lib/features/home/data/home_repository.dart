@@ -9,6 +9,8 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/api_models.dart';
 import '../../../core/notifications/push_notification_service.dart';
 import '../../../core/storage/app_database.dart';
+import '../../../core/storage/preferences_service.dart';
+import '../../../core/widget/home_widget_service.dart';
 import '../domain/saved_location.dart';
 
 /// Result of loading Home schedules, so the UI can show an accurate
@@ -218,6 +220,11 @@ final homeSchedulesProvider = FutureProvider<HomeSchedulesResult>((ref) async {
   );
   unawaited(
     ref.read(reminderCoordinatorProvider).reschedule(rows: enriched.rows),
+  );
+  unawaited(
+    ref
+        .read(homeWidgetServiceProvider)
+        .updateFromSchedules(enriched.rows, ref.read(appSettingsProvider)),
   );
   debugPrint(
     '[home] loaded ${enriched.rows.length} rows offline=${enriched.isOffline}',
