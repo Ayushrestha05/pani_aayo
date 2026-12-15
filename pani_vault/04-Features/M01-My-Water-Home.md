@@ -2,7 +2,7 @@
 type: feature
 id: M01
 title: My Water Home
-status: active
+status: implemented
 priority: P0
 layer: home
 ---

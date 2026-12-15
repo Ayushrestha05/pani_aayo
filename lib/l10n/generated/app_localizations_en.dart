@@ -273,4 +273,233 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeArea => 'Remove';
+
+  @override
+  String countdownUntilWater(String duration) {
+    return '$duration until water';
+  }
+
+  @override
+  String countdownFlowingUntil(String duration) {
+    return 'Flowing now · ends in $duration';
+  }
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String offlineLastSynced(String time) {
+    return 'Offline — showing saved data from $time';
+  }
+
+  @override
+  String reportsQueuedCount(int count) {
+    return '$count report(s) queued to sync';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get manageSavedAreas => 'Manage saved areas';
+
+  @override
+  String get areaRemoved => 'Area removed.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get allBranches => 'All branches';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get relevantOnly => 'Relevant only';
+
+  @override
+  String get waterReminders => 'Water reminders';
+
+  @override
+  String get waterRemindersHint => 'Get a nudge before water reaches your tap.';
+
+  @override
+  String get reminder15Min => '15 min before';
+
+  @override
+  String get reminder1Hour => '1 hour before';
+
+  @override
+  String get reminderEveningBefore => 'Evening before (8 PM)';
+
+  @override
+  String waterReminderTitle(String area) {
+    return 'Water soon in $area';
+  }
+
+  @override
+  String waterReminderBody(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String get openOriginalNotice => 'Open original notice';
+
+  @override
+  String get couldNotOpenLink => 'Could not open that link.';
+
+  @override
+  String get couldNotCall => 'Could not start the call.';
+
+  @override
+  String get tapMapHint => 'Tap the map to search that spot';
+
+  @override
+  String get viewSchedule => 'View schedule';
+
+  @override
+  String get alreadySaved => 'Saved';
+
+  @override
+  String get saveToMyWater => 'Save to My Water';
+
+  @override
+  String verificationStatus(String status) {
+    return 'Status: $status';
+  }
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get noSavedAreasManageHint => 'Tap Manage to remove saved areas.';
+
+  @override
+  String lastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get tabInsights => 'Insights';
+
+  @override
+  String get insightsTitle => 'Reliability Insights';
+
+  @override
+  String get insightsBranches => 'Branches';
+
+  @override
+  String get insightsMyArea => 'My Area';
+
+  @override
+  String get insightsChanges => 'Changes';
+
+  @override
+  String avgSupplyDaysMonth(String v) {
+    return '$v supply days/month';
+  }
+
+  @override
+  String avgIntervalDays(Object v) {
+    return 'Avg interval: $v days';
+  }
+
+  @override
+  String get drySeason => 'Dry season';
+
+  @override
+  String get monsoon => 'Monsoon';
+
+  @override
+  String schedulesCount(int count, int rows) {
+    return '$count schedules · $rows rows';
+  }
+
+  @override
+  String insightsAreaHistoryFor(String area) {
+    return 'History for $area';
+  }
+
+  @override
+  String crowdRatioFlowing(String pct) {
+    return '$pct% of reports: water flowing';
+  }
+
+  @override
+  String get noCrowdReports => 'No crowd reports yet for this area.';
+
+  @override
+  String historyIntervalDays(String v) {
+    return 'Interval: $v days';
+  }
+
+  @override
+  String rowsCount(int count) {
+    return '$count rows';
+  }
+
+  @override
+  String get insightsNoHistory => 'No monthly history found for this area.';
+
+  @override
+  String scheduleDiffFor(String branch) {
+    return 'Changes in $branch';
+  }
+
+  @override
+  String get latestSchedule => 'Latest';
+
+  @override
+  String get previousSchedule => 'Previous';
+
+  @override
+  String get addedAreas => 'Added areas';
+
+  @override
+  String get removedAreas => 'Removed areas';
+
+  @override
+  String get changedRows => 'Changed rows';
+
+  @override
+  String get noScheduleChanges => 'No schedule changes detected.';
+
+  @override
+  String beforeAfter(Object after, Object before) {
+    return '$before → $after';
+  }
+
+  @override
+  String get pushAlertsSaved => 'Push alerts (saved locations)';
+
+  @override
+  String pushSubscribeFor(String area) {
+    return 'Push alerts for $area';
+  }
+
+  @override
+  String get pushStubModeNotice =>
+      'Firebase is not configured yet (google-services.json / GoogleService-Info.plist missing), so push alerts run in local-only mode. Local reminders keep working offline.';
+
+  @override
+  String subscriptionSubscribed(Object area) {
+    return 'Push alerts on for $area.';
+  }
+
+  @override
+  String get subscriptionUnsubscribed => 'Push alerts off.';
+
+  @override
+  String get subscriptionRateLimited =>
+      'Too many requests — try again in a minute.';
+
+  @override
+  String get widgetNoSchedule => 'No upcoming water window';
+
+  @override
+  String get widgetTitle => 'Next water';
+
+  @override
+  String get checkingArea => 'Checking area…';
 }

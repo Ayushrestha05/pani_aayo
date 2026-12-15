@@ -28,6 +28,11 @@ class AppShell extends StatelessWidget {
             label: l.tabExplore,
           ),
           NavigationDestination(
+            icon: const Icon(Icons.insights_outlined),
+            selectedIcon: const Icon(Icons.insights),
+            label: l.tabInsights,
+          ),
+          NavigationDestination(
             icon: const Icon(Icons.campaign_outlined),
             selectedIcon: const Icon(Icons.campaign),
             label: l.tabNotices,

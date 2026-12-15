@@ -2,7 +2,7 @@
 type: feature
 id: M07
 title: Offline Cache and Sync
-status: active
+status: implemented
 priority: P0
 layer: core
 ---

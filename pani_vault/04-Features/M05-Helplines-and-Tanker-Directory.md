@@ -2,7 +2,7 @@
 type: feature
 id: M05
 title: Helplines and Tanker Directory
-status: active
+status: implemented
 priority: P0
 layer: notices
 ---

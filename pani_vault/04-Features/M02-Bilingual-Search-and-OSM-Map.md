@@ -2,7 +2,7 @@
 type: feature
 id: M02
 title: Bilingual Search and OSM Map
-status: active
+status: implemented
 priority: P0
 layer: explore
 ---

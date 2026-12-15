@@ -2,7 +2,7 @@
 type: feature
 id: M09
 title: Reliability Insights
-status: planned
+status: implemented
 priority: P2
 layer: insights
 ---
