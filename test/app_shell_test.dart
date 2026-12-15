@@ -10,10 +10,16 @@ import 'package:pani_aayo/features/home/data/home_repository.dart'
 import 'package:pani_aayo/features/home/domain/saved_location.dart';
 import 'package:pani_aayo/features/notices/data/notices_repository.dart'
     show CachedResult, helplinesProvider, noticesProvider;
+import 'package:pani_aayo/features/explore/data/explore_repository.dart'
+    show branchesProvider;
+import 'package:pani_aayo/features/insights/data/insights_repository.dart'
+    show branchReliabilityProvider;
+import 'package:pani_aayo/features/settings/data/subscriptions_repository.dart'
+    show alertSubscriptionsProvider;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('4 tabs render, switch, and settings toggles apply live', (
+  testWidgets('5 tabs render, switch, and settings toggles apply live', (
     tester,
   ) async {
     GoogleFonts.config.allowRuntimeFetching = false;
@@ -39,6 +45,14 @@ void main() {
               items: HelplineDirectory(),
             ),
           ),
+          branchesProvider.overrideWith((ref) async => <BranchInfo>[]),
+          branchReliabilityProvider.overrideWith(
+            (ref) async =>
+                const CachedResult<List<BranchReliability>>(items: []),
+          ),
+          alertSubscriptionsProvider.overrideWith(
+            (ref) async => <AlertSubscription>[],
+          ),
         ],
         child: const PaniAayoApp(),
       ),
@@ -55,12 +69,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsWidgets);
 
-    // Tab 2: Notices.
+    // Tab 2: Insights.
+    await tester.tap(find.text('Insights'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reliability Insights'), findsOneWidget);
+
+    // Tab 3: Notices.
     await tester.tap(find.text('Notices'));
     await tester.pumpAndSettle();
     expect(find.text('Citizen Notices'), findsOneWidget);
 
-    // Tab 3: Settings.
+    // Tab 4: Settings.
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('Alerts & Settings'), findsOneWidget);

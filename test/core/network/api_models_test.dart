@@ -136,4 +136,85 @@ void main() {
     expect(sub.toCreateJson()['lead_minutes'], 15);
     expect(sub.toCreateJson()['notify_notices'], isTrue);
   });
+  test('BranchReliability parses nullable analytics fields', () {
+    final b = BranchReliability.fromJson({
+      'branch': 'Thimi',
+      'schedules_count': 12,
+      'active_rows': 30,
+      'total_rows': 340,
+      'avg_supply_days_per_month': 8.5,
+      'avg_interval_days': null,
+      'dry_season_avg_days': 4.25,
+      'monsoon_avg_days': null,
+      'latest_schedule_id': 9,
+      'latest_bs_year': 2082,
+      'latest_bs_month': 'Poush',
+      'latest_bs_month_num': 9,
+    });
+    expect(b.branch, 'Thimi');
+    expect(b.avgSupplyDaysPerMonth, 8.5);
+    expect(b.avgIntervalDays, isNull);
+    expect(b.drySeasonAvgDays, 4.25);
+    expect(BranchReliability.fromJson(b.toJson()).toJson(), b.toJson());
+  });
+
+  test('AreaHistory + ScheduleDiff parse nested shapes', () {
+    final h = AreaHistory.fromJson({
+      'branch': 'Thimi',
+      'query': 'Bode',
+      'history': [
+        {
+          'bs_year': 2082,
+          'bs_month': 'Poush',
+          'bs_month_num': 9,
+          'schedules_count': 1,
+          'rows_count': 3,
+          'avg_interval_days': 3.0,
+        },
+      ],
+      'crowd': {
+        'water_flowing': 8,
+        'dry_tap': 2,
+        'total': 10,
+        'water_flowing_ratio': 0.8,
+      },
+    });
+    expect(h.history.single.bsMonth, 'Poush');
+    expect(h.crowd.waterFlowingRatio, 0.8);
+    expect(AreaHistory.fromJson(h.toJson()).toJson(), h.toJson());
+
+    final d = ScheduleDiff.fromJson({
+      'branch': 'Thimi',
+      'latest': {
+        'schedule_id': 9,
+        'title': 'Poush',
+        'bs_year': 2082,
+        'bs_month': 'Poush',
+        'bs_month_num': 9,
+      },
+      'previous': null,
+      'added_areas': ['Bode'],
+      'removed_areas': [],
+      'changed_rows': [
+        {
+          'zone': 'Z1',
+          'areas': 'Bode',
+          'before': {
+            'days': [1],
+            'weekdays': [],
+            'time_raw': '5-8 AM',
+          },
+          'after': {
+            'days': [5],
+            'weekdays': ['Sunday'],
+            'time_raw': '6-9 AM',
+          },
+        },
+      ],
+    });
+    expect(d.latest?.scheduleId, 9);
+    expect(d.previous, isNull);
+    expect(d.changedRows.single.after.days, [5]);
+    expect(ScheduleDiff.fromJson(d.toJson()).toJson(), d.toJson());
+  });
 }

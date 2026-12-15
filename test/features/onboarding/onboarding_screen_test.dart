@@ -10,6 +10,10 @@ import 'package:pani_aayo/core/storage/preferences_service.dart';
 import 'package:pani_aayo/features/explore/data/explore_repository.dart';
 import 'package:pani_aayo/features/home/data/home_repository.dart';
 import 'package:pani_aayo/features/home/domain/saved_location.dart';
+import 'package:pani_aayo/features/settings/data/subscriptions_repository.dart'
+    show alertSubscriptionsProvider;
+import 'package:pani_aayo/features/insights/data/insights_repository.dart'
+    show branchReliabilityProvider;
 import 'package:pani_aayo/features/notices/data/notices_repository.dart'
     show CachedResult, helplinesProvider, noticesProvider;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -158,6 +162,13 @@ Future<_FakeHome> _pump(
         helplinesProvider.overrideWith(
           (ref, branch) async =>
               const CachedResult<HelplineDirectory>(items: HelplineDirectory()),
+        ),
+        branchesProvider.overrideWith((ref) async => <BranchInfo>[]),
+        branchReliabilityProvider.overrideWith(
+          (ref) async => const CachedResult<List<BranchReliability>>(items: []),
+        ),
+        alertSubscriptionsProvider.overrideWith(
+          (ref) async => <AlertSubscription>[],
         ),
       ],
       child: const PaniAayoApp(),
