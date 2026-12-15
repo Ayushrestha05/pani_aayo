@@ -19,6 +19,6 @@ updated: 2026-12-14
 
 ## SharedPreferences keys
 
-`locale` (`en`|`ne`) · `theme_mode` (`system`|`light`|`dark`) · `use_dynamic_color` (bool) · `calendar_primary` (`bs`|`ad`) · `devanagari_digits` (bool) · `api_base_url_override` (String?, debug) · lead-time prefs under `alert_lead_minutes`.
+`locale` (`en`|`ne`) · `theme_mode` (`system`|`light`|`dark`) · `use_dynamic_color` (bool) · `calendar_primary` (`bs`|`ad`) · `devanagari_digits` (bool) · `api_base_url_override` (String?, debug) · lead-time prefs under `alert_lead_minutes` · `onboarding_completed` (bool, first-run gate to `/home`).
 
 Managed by `PreferencesService` + `AppSettingsController` (Riverpod `Notifier`). See [[05-Decisions/ADR-002-Handwritten-Riverpod-Dio-Sqflite]].
