@@ -11,7 +11,7 @@ import 'package:pani_aayo/features/explore/data/explore_repository.dart';
 import 'package:pani_aayo/features/home/data/home_repository.dart';
 import 'package:pani_aayo/features/home/domain/saved_location.dart';
 import 'package:pani_aayo/features/notices/data/notices_repository.dart'
-    show helplinesProvider, noticesProvider;
+    show CachedResult, helplinesProvider, noticesProvider;
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _baneshworArea = MatchedArea(
@@ -78,6 +78,11 @@ class _FakeExplore implements ExploreRepository {
 
   @override
   Future<List<BranchInfo>> branches() async => const [];
+  @override
+  Future<List<ScheduleRow>> schedulesForArea(
+    String areaQuery, {
+    String branch = '',
+  }) async => const [];
 }
 
 class _FakeHome implements HomeRepository {
@@ -100,6 +105,12 @@ class _FakeHome implements HomeRepository {
   }) async => true;
   @override
   Future<int> syncPendingReports() async => 0;
+  @override
+  Future<int> pendingReportsCount() async => 0;
+  @override
+  Future<HomeSchedulesResult> schedulesForSavedLocations(
+    List<SavedLocation> saved,
+  ) async => const HomeSchedulesResult(rows: []);
 }
 
 Position _kathmanduPosition() => Position(
@@ -138,10 +149,15 @@ Future<_FakeHome> _pump(
         exploreRepositoryProvider.overrideWithValue(exploreRepo),
         homeRepositoryProvider.overrideWithValue(home),
         savedLocationsProvider.overrideWith((ref) async => home.saved),
-        homeSchedulesProvider.overrideWith((ref) async => <ScheduleRow>[]),
-        noticesProvider.overrideWith((ref) async => <KuklNotice>[]),
+        homeSchedulesProvider.overrideWith(
+          (ref) async => const HomeSchedulesResult(rows: []),
+        ),
+        noticesProvider.overrideWith(
+          (ref) async => const CachedResult<List<KuklNotice>>(items: []),
+        ),
         helplinesProvider.overrideWith(
-          (ref) async => const HelplineDirectory(),
+          (ref, branch) async =>
+              const CachedResult<HelplineDirectory>(items: HelplineDirectory()),
         ),
       ],
       child: const PaniAayoApp(),

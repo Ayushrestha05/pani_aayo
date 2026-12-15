@@ -6,10 +6,10 @@ import 'package:pani_aayo/app.dart';
 import 'package:pani_aayo/core/network/api_models.dart';
 import 'package:pani_aayo/core/storage/preferences_service.dart';
 import 'package:pani_aayo/features/home/data/home_repository.dart'
-    show homeSchedulesProvider, savedLocationsProvider;
+    show HomeSchedulesResult, homeSchedulesProvider, savedLocationsProvider;
 import 'package:pani_aayo/features/home/domain/saved_location.dart';
 import 'package:pani_aayo/features/notices/data/notices_repository.dart'
-    show helplinesProvider, noticesProvider;
+    show CachedResult, helplinesProvider, noticesProvider;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -28,10 +28,16 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           savedLocationsProvider.overrideWith((ref) async => <SavedLocation>[]),
-          homeSchedulesProvider.overrideWith((ref) async => <ScheduleRow>[]),
-          noticesProvider.overrideWith((ref) async => <KuklNotice>[]),
+          homeSchedulesProvider.overrideWith(
+            (ref) async => const HomeSchedulesResult(rows: []),
+          ),
+          noticesProvider.overrideWith(
+            (ref) async => const CachedResult<List<KuklNotice>>(items: []),
+          ),
           helplinesProvider.overrideWith(
-            (ref) async => const HelplineDirectory(),
+            (ref, branch) async => const CachedResult<HelplineDirectory>(
+              items: HelplineDirectory(),
+            ),
           ),
         ],
         child: const PaniAayoApp(),
