@@ -7,16 +7,17 @@ updated: 2026-12-14
 
 # Screen Architecture
 
-`go_router` `StatefulShellRoute.indexedStack` — 4 tabs, each with its own navigation stack, Material 3 `NavigationBar`.
+`go_router` `StatefulShellRoute.indexedStack` — 5 tabs (Phase 2), each with its own navigation stack, Material 3 `NavigationBar`.
 
 | Tab | Route | Screen | Primary actions |
 |---|---|---|---|
 | 0 Home | `/home` | My Water | saved areas, next-water countdown, 1-tap crowd report |
 | 1 Explore | `/explore` | Map & Search | bilingual area search, OSM map, GPS nearby |
-| 2 Notices | `/notices` | Notices & Helplines | segmented: citizen notices / contacts & tankers |
-| 3 Settings | `/settings` | Alerts & Settings | subscriptions, EN/NE, BS/AD, theme/dynamic color, API URL (debug) |
+| 2 Insights | `/insights` | Reliability Insights | branches (dry vs monsoon bars), my-area history + crowd ratio, schedule diffs |
+| 3 Notices | `/notices` | Notices & Helplines | segmented: citizen notices / contacts & tankers |
+| 4 Settings | `/settings` | Alerts & Settings | subscriptions, push alerts per saved location, EN/NE, BS/AD, theme/dynamic color, API URL (debug) |
 
-Detail routes: `/home/schedule/:rowId`, `/explore/area`, `/notices/:id`. Phase 2: `/insights` (reliability, from `/v1/analytics/*`).
+Detail routes: `/home/schedule/:rowId`, `/explore/area`, `/notices/:id`. Tab order: Home · Explore · Insights · Notices · Settings.
 
 First-run route: `/onboarding` (top-level `GoRoute` outside the shell, so no bottom `NavigationBar`) — 2-step welcome + location setup (GPS / map tap / text search → `/v1/nearby` or `/v1/areas`, saving selections to `saved_locations`). Router `redirect` rule: while `onboarding_completed` is false every route redirects to `/onboarding`; once true, `/onboarding` redirects to `/home`.
 
