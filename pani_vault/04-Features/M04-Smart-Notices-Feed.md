@@ -2,7 +2,7 @@
 type: feature
 id: M04
 title: Smart Notices Feed
-status: active
+status: implemented
 priority: P0
 layer: notices
 ---

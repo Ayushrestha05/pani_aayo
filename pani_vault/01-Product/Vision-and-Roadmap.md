@@ -19,3 +19,7 @@ Pani Aayo! gives every Kathmandu Valley household one trusted place to answer: *
 ## Related
 - [[01-Product/TODOs]]
 - [[04-Features/Features.base]]
+
+## Phase 1 (MVP) — implemented
+
+Core 4-tab offline-first MVP (M01–M07): DB v2 + sync_meta, connectivity/lifecycle auto-sync of queued reports (incl. HTTP 429), live countdown Home hero with 1-tap reports and saved-area management, interactive Explore map with branch filters, cached/filterable Notices + Helplines, multi-preset local reminders. See M01–M07 (status: implemented).

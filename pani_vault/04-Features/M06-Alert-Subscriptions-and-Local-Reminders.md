@@ -2,7 +2,7 @@
 type: feature
 id: M06
 title: Alert Subscriptions and Local Reminders
-status: active
+status: implemented
 priority: P0
 layer: settings
 ---
