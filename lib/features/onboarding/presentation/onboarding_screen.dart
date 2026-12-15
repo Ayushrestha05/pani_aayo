@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../explore/data/explore_repository.dart';
 import '../../home/data/home_repository.dart';
 import '../../home/domain/saved_location.dart';
+import '../../changelog/data/changelog_data.dart';
 
 class _Option {
   const _Option({
@@ -55,7 +56,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _complete() async {
-    await ref.read(appSettingsProvider.notifier).setOnboardingCompleted(true);
+    final controller = ref.read(appSettingsProvider.notifier);
+    if (ref.read(appSettingsProvider).lastSeenChangelogVersion == null) {
+      await controller.setLastSeenChangelogVersion(
+        ref.read(currentAppVersionProvider),
+      );
+    }
+    await controller.setOnboardingCompleted(true);
   }
 
   void _next() {

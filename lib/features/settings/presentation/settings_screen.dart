@@ -9,7 +9,13 @@ import '../../home/data/home_repository.dart'
 import '../../../core/notifications/fcm_push_notification_service.dart'
     show firebaseAvailableProvider;
 import '../data/subscriptions_repository.dart';
+
+import 'package:go_router/go_router.dart';
+
 import '../../../core/storage/preferences_service.dart';
+import '../../../core/utils/date_formatters.dart';
+import '../../changelog/data/changelog_data.dart';
+import '../../changelog/presentation/whats_new_modal.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 Future<void> _reschedule(WidgetRef ref) async {
@@ -127,11 +133,40 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const _SubscriptionsSection(),
+          const Divider(),
+          Text(l.aboutSection, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.new_releases_outlined),
+            title: Text(l.whatsNewTitle),
+            subtitle: Text(
+              l.appVersionLabel(
+                PaniDateFormatters.maybeDevanagari(
+                  ref.watch(currentAppVersionProvider),
+                  use: settings.useDevanagariDigits,
+                ),
+              ),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/changelog'),
+          ),
           if (kDebugMode) ...[
             const Divider(),
             Text('${l.apiBaseUrl}: ${ref.watch(apiBaseUrlProvider)}'),
             const SizedBox(height: 8),
             _ApiOverrideField(initial: settings.apiBaseUrlOverride ?? ''),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () {
+                final releases = ref.read(changelogReleasesProvider);
+                if (releases.isNotEmpty) {
+                  showWhatsNewModal(context, releases: [releases.first]);
+                }
+              },
+              icon: const Icon(Icons.preview_outlined),
+              label: Text(l.debugPreviewWhatsNew),
+            ),
           ],
         ],
       ),

@@ -40,6 +40,7 @@ class AppSettings {
     this.remindersEnabled = true,
     this.reminderPresets = const {ReminderPreset.oneHour},
     this.onboardingCompleted = false,
+    this.lastSeenChangelogVersion,
   });
   final Locale locale;
   final ThemeMode themeMode;
@@ -54,6 +55,7 @@ class AppSettings {
   final bool remindersEnabled;
   final Set<ReminderPreset> reminderPresets;
   final bool onboardingCompleted;
+  final String? lastSeenChangelogVersion;
 
   bool get bsPrimary => calendarPrimary == CalendarPrimary.bs;
 
@@ -74,6 +76,8 @@ class AppSettings {
     bool? remindersEnabled,
     Set<ReminderPreset>? reminderPresets,
     bool? onboardingCompleted,
+    String? lastSeenChangelogVersion,
+    bool clearLastSeenChangelogVersion = false,
   }) {
     final presets = reminderPresets ?? this.reminderPresets;
     return AppSettings(
@@ -89,6 +93,9 @@ class AppSettings {
       remindersEnabled: remindersEnabled ?? this.remindersEnabled,
       reminderPresets: presets,
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+      lastSeenChangelogVersion: clearLastSeenChangelogVersion
+          ? null
+          : (lastSeenChangelogVersion ?? this.lastSeenChangelogVersion),
     );
   }
 }
@@ -108,6 +115,7 @@ class PreferencesService {
   static const _kRemindersEnabled = 'reminders_enabled';
   static const _kReminderPresets = 'reminder_presets';
   static const _kOnboardingCompleted = 'onboarding_completed';
+  static const _kLastSeenChangelogVersion = 'last_seen_changelog_version';
 
   AppSettings load() {
     final lang = _prefs.getString(_kLocale);
@@ -142,6 +150,7 @@ class PreferencesService {
           ? {ReminderPreset.fromLeadMinutes(storedLead)}
           : presets,
       onboardingCompleted: _prefs.getBool(_kOnboardingCompleted) ?? false,
+      lastSeenChangelogVersion: _prefs.getString(_kLastSeenChangelogVersion),
     );
   }
 
@@ -163,6 +172,14 @@ class PreferencesService {
       s.reminderPresets.map((p) => p.name).toList(),
     );
     await _prefs.setBool(_kOnboardingCompleted, s.onboardingCompleted);
+    if (s.lastSeenChangelogVersion == null) {
+      await _prefs.remove(_kLastSeenChangelogVersion);
+    } else {
+      await _prefs.setString(
+        _kLastSeenChangelogVersion,
+        s.lastSeenChangelogVersion!,
+      );
+    }
   }
 }
 
@@ -213,6 +230,14 @@ class AppSettingsController extends Notifier<AppSettings> {
 
   Future<void> setOnboardingCompleted(bool v) =>
       _update(state.copyWith(onboardingCompleted: v));
+  Future<void> setLastSeenChangelogVersion(String? v) async {
+    await _update(
+      v == null
+          ? state.copyWith(clearLastSeenChangelogVersion: true)
+          : state.copyWith(lastSeenChangelogVersion: v),
+    );
+  }
+
   Future<void> setApiBaseUrlOverride(String? v) async {
     final trimmed = v?.trim();
     await _update(

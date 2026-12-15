@@ -502,4 +502,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkingArea => 'Checking area…';
+
+  @override
+  String get whatsNewTitle => 'What\'s New';
+
+  @override
+  String get whatsNewSubtitle => 'See what\'s changed in this update.';
+
+  @override
+  String get whatsNewGotIt => 'Got it';
+
+  @override
+  String get changelogTitle => 'Changelog';
+
+  @override
+  String get changelogCategoryFeature => 'New feature';
+
+  @override
+  String get changelogCategoryImprovement => 'Improvement';
+
+  @override
+  String get changelogCategoryFix => 'Bug fix';
+
+  @override
+  String get aboutSection => 'About';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get debugPreviewWhatsNew => 'Preview What\'s New';
+
+  @override
+  String get changelogEmpty => 'No release notes yet.';
 }

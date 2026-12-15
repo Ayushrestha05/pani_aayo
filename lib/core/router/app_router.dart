@@ -10,6 +10,7 @@ import '../../features/notices/presentation/notices_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../storage/preferences_service.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/changelog/presentation/changelog_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'app_shell.dart';
 
@@ -118,6 +119,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/settings',
                 builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'changelog',
+                    builder: (context, state) => const ChangelogScreen(),
+                  ),
+                ],
               ),
             ],
           ),

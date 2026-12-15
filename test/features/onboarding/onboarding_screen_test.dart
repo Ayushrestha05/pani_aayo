@@ -272,6 +272,7 @@ void main() {
     await tester.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('onboarding_completed'), isTrue);
+    expect(prefs.getString('last_seen_changelog_version'), '1.0.0');
     expect(find.text('My Water'), findsWidgets);
   });
 }

@@ -964,6 +964,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking area…'**
   String get checkingArea;
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s New'**
+  String get whatsNewTitle;
+
+  /// No description provided for @whatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See what\'s changed in this update.'**
+  String get whatsNewSubtitle;
+
+  /// No description provided for @whatsNewGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get whatsNewGotIt;
+
+  /// No description provided for @changelogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changelog'**
+  String get changelogTitle;
+
+  /// No description provided for @changelogCategoryFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'New feature'**
+  String get changelogCategoryFeature;
+
+  /// No description provided for @changelogCategoryImprovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvement'**
+  String get changelogCategoryImprovement;
+
+  /// No description provided for @changelogCategoryFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug fix'**
+  String get changelogCategoryFix;
+
+  /// No description provided for @aboutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutSection;
+
+  /// No description provided for @appVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String appVersionLabel(String version);
+
+  /// No description provided for @debugPreviewWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview What\'s New'**
+  String get debugPreviewWhatsNew;
+
+  /// No description provided for @changelogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No release notes yet.'**
+  String get changelogEmpty;
 }
 
 class _AppLocalizationsDelegate
