@@ -379,4 +379,127 @@ class AppLocalizationsEn extends AppLocalizations {
   String lastSynced(String time) {
     return 'Last synced $time';
   }
+
+  @override
+  String get tabInsights => 'Insights';
+
+  @override
+  String get insightsTitle => 'Reliability Insights';
+
+  @override
+  String get insightsBranches => 'Branches';
+
+  @override
+  String get insightsMyArea => 'My Area';
+
+  @override
+  String get insightsChanges => 'Changes';
+
+  @override
+  String avgSupplyDaysMonth(String v) {
+    return '$v supply days/month';
+  }
+
+  @override
+  String avgIntervalDays(Object v) {
+    return 'Avg interval: $v days';
+  }
+
+  @override
+  String get drySeason => 'Dry season';
+
+  @override
+  String get monsoon => 'Monsoon';
+
+  @override
+  String schedulesCount(int count, int rows) {
+    return '$count schedules · $rows rows';
+  }
+
+  @override
+  String insightsAreaHistoryFor(String area) {
+    return 'History for $area';
+  }
+
+  @override
+  String crowdRatioFlowing(String pct) {
+    return '$pct% of reports: water flowing';
+  }
+
+  @override
+  String get noCrowdReports => 'No crowd reports yet for this area.';
+
+  @override
+  String historyIntervalDays(String v) {
+    return 'Interval: $v days';
+  }
+
+  @override
+  String rowsCount(int count) {
+    return '$count rows';
+  }
+
+  @override
+  String get insightsNoHistory => 'No monthly history found for this area.';
+
+  @override
+  String scheduleDiffFor(String branch) {
+    return 'Changes in $branch';
+  }
+
+  @override
+  String get latestSchedule => 'Latest';
+
+  @override
+  String get previousSchedule => 'Previous';
+
+  @override
+  String get addedAreas => 'Added areas';
+
+  @override
+  String get removedAreas => 'Removed areas';
+
+  @override
+  String get changedRows => 'Changed rows';
+
+  @override
+  String get noScheduleChanges => 'No schedule changes detected.';
+
+  @override
+  String beforeAfter(Object after, Object before) {
+    return '$before → $after';
+  }
+
+  @override
+  String get pushAlertsSaved => 'Push alerts (saved locations)';
+
+  @override
+  String pushSubscribeFor(String area) {
+    return 'Push alerts for $area';
+  }
+
+  @override
+  String get pushStubModeNotice =>
+      'Firebase is not configured yet (google-services.json / GoogleService-Info.plist missing), so push alerts run in local-only mode. Local reminders keep working offline.';
+
+  @override
+  String subscriptionSubscribed(Object area) {
+    return 'Push alerts on for $area.';
+  }
+
+  @override
+  String get subscriptionUnsubscribed => 'Push alerts off.';
+
+  @override
+  String get subscriptionRateLimited =>
+      'Too many requests — try again in a minute.';
+
+  @override
+  String get widgetNoSchedule => 'No upcoming water window';
+
+  @override
+  String get widgetTitle => 'Next water';
+
+  @override
+  String get checkingArea => 'Checking area…';
 }

@@ -211,5 +211,97 @@
         "type": "String"
       }
     }
+  },
+  "tabInsights": "अन्तर्दृष्टि",
+  "insightsTitle": "विश्वसनीयता अन्तर्दृष्टि",
+  "avgSupplyDaysMonth": "महिना {v} दिन आपूर्ति",
+  "avgIntervalDays": "औसत अन्तर: {v} दिन",
+  "drySeason": "सुक्खा मौसम",
+  "monsoon": "मनसुन",
+  "schedulesCount": "{count} तालिका · {rows} पङ्क्तिहरू",
+  "insightsBranches": "शाखाहरू",
+  "insightsMyArea": "मेरो क्षेत्र",
+  "insightsChanges": "परिवर्तनहरू",
+  "insightsAreaHistoryFor": "{area} को इतिहास",
+  "crowdRatioFlowing": "रिपोर्टहरूको {pct}%: पानी आएको",
+  "noCrowdReports": "यो क्षेत्रका लागि अझै कुनै दर्शक रिपोर्ट छैन।",
+  "historyIntervalDays": "अन्तर: {v} दिन",
+  "rowsCount": "{count} पङ्क्तिहरू",
+  "insightsNoHistory": "यो क्षेत्रका लागि मासिक इतिहास भेटिएन।",
+  "scheduleDiffFor": "{branch} मा परिवर्तनहरू",
+  "latestSchedule": "नवीनतम",
+  "previousSchedule": "अघिल्लो",
+  "addedAreas": "थपिएका क्षेत्रहरू",
+  "removedAreas": "हटाइएका क्षेत्रहरू",
+  "changedRows": "परिवर्तित पङ्क्तिहरू",
+  "noScheduleChanges": "कुनै तालिका परिवर्तन भेटिएन।",
+  "beforeAfter": "{before} → {after}",
+  "pushAlertsSaved": "पुश अलर्टहरू (सेभ गरिएका स्थानहरू)",
+  "pushSubscribeFor": "{area} का लागि पुश अलर्टहरू",
+  "pushStubModeNotice": "Firebase अझै कन्फिगर गरिएको छैन (google-services.json / GoogleService-Info.plist छैन), त्यसैले पुश अलर्टहरू स्थानीय-मात्र मोडमा छन्। स्थानीय रिमाइन्डरहरू अफलाइनमा काम गर्नेछन्।",
+  "subscriptionSubscribed": "{area} का लागि पुश अलर्ट सक्रिय।",
+  "subscriptionUnsubscribed": "पुश अलर्ट बन्द।",
+  "subscriptionRateLimited": "धेरै अनुरोधहरू — एक मिनेटमा पुनः प्रयास गर्नुहोस्।",
+  "widgetNoSchedule": "आगामी पानी समय छैन",
+  "widgetTitle": "अर्को पानी",
+  "checkingArea": "क्षेत्र जाँच्दै…",
+  "@avgSupplyDaysMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@insightsAreaHistoryFor": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "@crowdRatioFlowing": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyIntervalDays": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@scheduleDiffFor": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "@pushSubscribeFor": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "@schedulesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
+  "@rowsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

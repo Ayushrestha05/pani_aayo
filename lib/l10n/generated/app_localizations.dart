@@ -766,6 +766,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last synced {time}'**
   String lastSynced(String time);
+
+  /// No description provided for @tabInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get tabInsights;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliability Insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Branches'**
+  String get insightsBranches;
+
+  /// No description provided for @insightsMyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'My Area'**
+  String get insightsMyArea;
+
+  /// No description provided for @insightsChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get insightsChanges;
+
+  /// No description provided for @avgSupplyDaysMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{v} supply days/month'**
+  String avgSupplyDaysMonth(String v);
+
+  /// No description provided for @avgIntervalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg interval: {v} days'**
+  String avgIntervalDays(Object v);
+
+  /// No description provided for @drySeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry season'**
+  String get drySeason;
+
+  /// No description provided for @monsoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monsoon'**
+  String get monsoon;
+
+  /// No description provided for @schedulesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} schedules · {rows} rows'**
+  String schedulesCount(int count, int rows);
+
+  /// No description provided for @insightsAreaHistoryFor.
+  ///
+  /// In en, this message translates to:
+  /// **'History for {area}'**
+  String insightsAreaHistoryFor(String area);
+
+  /// No description provided for @crowdRatioFlowing.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of reports: water flowing'**
+  String crowdRatioFlowing(String pct);
+
+  /// No description provided for @noCrowdReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No crowd reports yet for this area.'**
+  String get noCrowdReports;
+
+  /// No description provided for @historyIntervalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval: {v} days'**
+  String historyIntervalDays(String v);
+
+  /// No description provided for @rowsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows'**
+  String rowsCount(int count);
+
+  /// No description provided for @insightsNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No monthly history found for this area.'**
+  String get insightsNoHistory;
+
+  /// No description provided for @scheduleDiffFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes in {branch}'**
+  String scheduleDiffFor(String branch);
+
+  /// No description provided for @latestSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get latestSchedule;
+
+  /// No description provided for @previousSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousSchedule;
+
+  /// No description provided for @addedAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Added areas'**
+  String get addedAreas;
+
+  /// No description provided for @removedAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed areas'**
+  String get removedAreas;
+
+  /// No description provided for @changedRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed rows'**
+  String get changedRows;
+
+  /// No description provided for @noScheduleChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No schedule changes detected.'**
+  String get noScheduleChanges;
+
+  /// No description provided for @beforeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} → {after}'**
+  String beforeAfter(Object after, Object before);
+
+  /// No description provided for @pushAlertsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Push alerts (saved locations)'**
+  String get pushAlertsSaved;
+
+  /// No description provided for @pushSubscribeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Push alerts for {area}'**
+  String pushSubscribeFor(String area);
+
+  /// No description provided for @pushStubModeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not configured yet (google-services.json / GoogleService-Info.plist missing), so push alerts run in local-only mode. Local reminders keep working offline.'**
+  String get pushStubModeNotice;
+
+  /// No description provided for @subscriptionSubscribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Push alerts on for {area}.'**
+  String subscriptionSubscribed(Object area);
+
+  /// No description provided for @subscriptionUnsubscribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Push alerts off.'**
+  String get subscriptionUnsubscribed;
+
+  /// No description provided for @subscriptionRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests — try again in a minute.'**
+  String get subscriptionRateLimited;
+
+  /// No description provided for @widgetNoSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming water window'**
+  String get widgetNoSchedule;
+
+  /// No description provided for @widgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next water'**
+  String get widgetTitle;
+
+  /// No description provided for @checkingArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking area…'**
+  String get checkingArea;
 }
 
 class _AppLocalizationsDelegate

@@ -211,5 +211,97 @@
         "type": "String"
       }
     }
+  },
+  "tabInsights": "Insights",
+  "insightsTitle": "Reliability Insights",
+  "insightsBranches": "Branches",
+  "insightsMyArea": "My Area",
+  "insightsChanges": "Changes",
+  "avgSupplyDaysMonth": "{v} supply days/month",
+  "avgIntervalDays": "Avg interval: {v} days",
+  "drySeason": "Dry season",
+  "monsoon": "Monsoon",
+  "schedulesCount": "{count} schedules · {rows} rows",
+  "insightsAreaHistoryFor": "History for {area}",
+  "crowdRatioFlowing": "{pct}% of reports: water flowing",
+  "noCrowdReports": "No crowd reports yet for this area.",
+  "historyIntervalDays": "Interval: {v} days",
+  "rowsCount": "{count} rows",
+  "insightsNoHistory": "No monthly history found for this area.",
+  "scheduleDiffFor": "Changes in {branch}",
+  "latestSchedule": "Latest",
+  "previousSchedule": "Previous",
+  "addedAreas": "Added areas",
+  "removedAreas": "Removed areas",
+  "changedRows": "Changed rows",
+  "noScheduleChanges": "No schedule changes detected.",
+  "beforeAfter": "{before} → {after}",
+  "pushAlertsSaved": "Push alerts (saved locations)",
+  "pushSubscribeFor": "Push alerts for {area}",
+  "pushStubModeNotice": "Firebase is not configured yet (google-services.json / GoogleService-Info.plist missing), so push alerts run in local-only mode. Local reminders keep working offline.",
+  "subscriptionSubscribed": "Push alerts on for {area}.",
+  "subscriptionUnsubscribed": "Push alerts off.",
+  "subscriptionRateLimited": "Too many requests — try again in a minute.",
+  "widgetNoSchedule": "No upcoming water window",
+  "widgetTitle": "Next water",
+  "checkingArea": "Checking area…",
+  "@avgSupplyDaysMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@insightsAreaHistoryFor": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "@crowdRatioFlowing": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyIntervalDays": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@scheduleDiffFor": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "@pushSubscribeFor": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "@schedulesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
+  "@rowsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

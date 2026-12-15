@@ -624,3 +624,275 @@ class HelplineDirectory {
         .toList(),
   };
 }
+
+class BranchReliability {
+  const BranchReliability({
+    required this.branch,
+    this.schedulesCount = 0,
+    this.activeRows = 0,
+    this.totalRows = 0,
+    this.avgSupplyDaysPerMonth,
+    this.avgIntervalDays,
+    this.drySeasonAvgDays,
+    this.monsoonAvgDays,
+    this.latestScheduleId,
+    this.latestBsYear,
+    this.latestBsMonth,
+    this.latestBsMonthNum,
+  });
+  final String branch;
+  final int schedulesCount;
+  final int activeRows;
+  final int totalRows;
+  final double? avgSupplyDaysPerMonth;
+  final double? avgIntervalDays;
+  final double? drySeasonAvgDays;
+  final double? monsoonAvgDays;
+  final int? latestScheduleId;
+  final int? latestBsYear;
+  final String? latestBsMonth;
+  final int? latestBsMonthNum;
+  factory BranchReliability.fromJson(Map<String, dynamic> j) =>
+      BranchReliability(
+        branch: _s(j, 'branch'),
+        schedulesCount: _i(j, 'schedules_count'),
+        activeRows: _i(j, 'active_rows'),
+        totalRows: _i(j, 'total_rows'),
+        avgSupplyDaysPerMonth: _dn(j, 'avg_supply_days_per_month'),
+        avgIntervalDays: _dn(j, 'avg_interval_days'),
+        drySeasonAvgDays: _dn(j, 'dry_season_avg_days'),
+        monsoonAvgDays: _dn(j, 'monsoon_avg_days'),
+        latestScheduleId: _in(j, 'latest_schedule_id'),
+        latestBsYear: _in(j, 'latest_bs_year'),
+        latestBsMonth: _sn(j, 'latest_bs_month'),
+        latestBsMonthNum: _in(j, 'latest_bs_month_num'),
+      );
+  Map<String, dynamic> toJson() => {
+    'branch': branch,
+    'schedules_count': schedulesCount,
+    'active_rows': activeRows,
+    'total_rows': totalRows,
+    'avg_supply_days_per_month': avgSupplyDaysPerMonth,
+    'avg_interval_days': avgIntervalDays,
+    'dry_season_avg_days': drySeasonAvgDays,
+    'monsoon_avg_days': monsoonAvgDays,
+    'latest_schedule_id': latestScheduleId,
+    'latest_bs_year': latestBsYear,
+    'latest_bs_month': latestBsMonth,
+    'latest_bs_month_num': latestBsMonthNum,
+  };
+}
+
+class HistoryPoint {
+  const HistoryPoint({
+    this.bsYear,
+    this.bsMonth = '',
+    this.bsMonthNum,
+    this.schedulesCount = 0,
+    this.rowsCount = 0,
+    this.avgIntervalDays,
+  });
+  final int? bsYear;
+  final String bsMonth;
+  final int? bsMonthNum;
+  final int schedulesCount;
+  final int rowsCount;
+  final double? avgIntervalDays;
+  factory HistoryPoint.fromJson(Map<String, dynamic> j) => HistoryPoint(
+    bsYear: _in(j, 'bs_year'),
+    bsMonth: _s(j, 'bs_month'),
+    bsMonthNum: _in(j, 'bs_month_num'),
+    schedulesCount: _i(j, 'schedules_count'),
+    rowsCount: _i(j, 'rows_count'),
+    avgIntervalDays: _dn(j, 'avg_interval_days'),
+  );
+  Map<String, dynamic> toJson() => {
+    'bs_year': bsYear,
+    'bs_month': bsMonth,
+    'bs_month_num': bsMonthNum,
+    'schedules_count': schedulesCount,
+    'rows_count': rowsCount,
+    'avg_interval_days': avgIntervalDays,
+  };
+}
+
+class CrowdRatio {
+  const CrowdRatio({
+    this.waterFlowing = 0,
+    this.dryTap = 0,
+    this.total = 0,
+    this.waterFlowingRatio,
+  });
+  final int waterFlowing;
+  final int dryTap;
+  final int total;
+  final double? waterFlowingRatio;
+  factory CrowdRatio.fromJson(Map<String, dynamic> j) => CrowdRatio(
+    waterFlowing: _i(j, 'water_flowing'),
+    dryTap: _i(j, 'dry_tap'),
+    total: _i(j, 'total'),
+    waterFlowingRatio: _dn(j, 'water_flowing_ratio'),
+  );
+  Map<String, dynamic> toJson() => {
+    'water_flowing': waterFlowing,
+    'dry_tap': dryTap,
+    'total': total,
+    'water_flowing_ratio': waterFlowingRatio,
+  };
+}
+
+class AreaHistory {
+  const AreaHistory({
+    required this.branch,
+    required this.query,
+    this.history = const [],
+    this.crowd = const CrowdRatio(),
+  });
+  final String branch;
+  final String query;
+  final List<HistoryPoint> history;
+  final CrowdRatio crowd;
+  factory AreaHistory.fromJson(Map<String, dynamic> j) => AreaHistory(
+    branch: _s(j, 'branch'),
+    query: _s(j, 'query'),
+    history: ((j['history'] as List?) ?? const [])
+        .map((e) => HistoryPoint.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+    crowd: j['crowd'] == null
+        ? const CrowdRatio()
+        : CrowdRatio.fromJson(Map<String, dynamic>.from(j['crowd'] as Map)),
+  );
+  Map<String, dynamic> toJson() => {
+    'branch': branch,
+    'query': query,
+    'history': history.map((h) => h.toJson()).toList(),
+    'crowd': crowd.toJson(),
+  };
+}
+
+class ScheduleSummary {
+  const ScheduleSummary({
+    required this.scheduleId,
+    this.title = '',
+    this.bsYear,
+    this.bsMonth = '',
+    this.bsMonthNum,
+  });
+  final int scheduleId;
+  final String title;
+  final int? bsYear;
+  final String bsMonth;
+  final int? bsMonthNum;
+  factory ScheduleSummary.fromJson(Map<String, dynamic> j) => ScheduleSummary(
+    scheduleId: _i(j, 'schedule_id'),
+    title: _s(j, 'title'),
+    bsYear: _in(j, 'bs_year'),
+    bsMonth: _s(j, 'bs_month'),
+    bsMonthNum: _in(j, 'bs_month_num'),
+  );
+  Map<String, dynamic> toJson() => {
+    'schedule_id': scheduleId,
+    'title': title,
+    'bs_year': bsYear,
+    'bs_month': bsMonth,
+    'bs_month_num': bsMonthNum,
+  };
+}
+
+class RowChange {
+  const RowChange({
+    this.days = const [],
+    this.weekdays = const [],
+    this.timeRaw = '',
+  });
+  final List<int> days;
+  final List<String> weekdays;
+  final String timeRaw;
+  factory RowChange.fromJson(Map<String, dynamic> j) => RowChange(
+    days: _li(j, 'days'),
+    weekdays: _ls(j, 'weekdays'),
+    timeRaw: _s(j, 'time_raw'),
+  );
+  Map<String, dynamic> toJson() => {
+    'days': days,
+    'weekdays': weekdays,
+    'time_raw': timeRaw,
+  };
+  String describe() => [
+    if (days.isNotEmpty) days.join(', '),
+    if (weekdays.isNotEmpty) weekdays.join(', '),
+    if (timeRaw.isNotEmpty) timeRaw,
+  ].join(' · ');
+}
+
+class ChangedRow {
+  const ChangedRow({
+    this.zone = '',
+    this.areas = '',
+    required this.before,
+    required this.after,
+  });
+  final String zone;
+  final String areas;
+  final RowChange before;
+  final RowChange after;
+  factory ChangedRow.fromJson(Map<String, dynamic> j) => ChangedRow(
+    zone: _s(j, 'zone'),
+    areas: _s(j, 'areas'),
+    before: RowChange.fromJson(
+      Map<String, dynamic>.from((j['before'] as Map?) ?? const {}),
+    ),
+    after: RowChange.fromJson(
+      Map<String, dynamic>.from((j['after'] as Map?) ?? const {}),
+    ),
+  );
+  Map<String, dynamic> toJson() => {
+    'zone': zone,
+    'areas': areas,
+    'before': before.toJson(),
+    'after': after.toJson(),
+  };
+}
+
+class ScheduleDiff {
+  const ScheduleDiff({
+    required this.branch,
+    this.latest,
+    this.previous,
+    this.addedAreas = const [],
+    this.removedAreas = const [],
+    this.changedRows = const [],
+  });
+  final String branch;
+  final ScheduleSummary? latest;
+  final ScheduleSummary? previous;
+  final List<String> addedAreas;
+  final List<String> removedAreas;
+  final List<ChangedRow> changedRows;
+  factory ScheduleDiff.fromJson(Map<String, dynamic> j) => ScheduleDiff(
+    branch: _s(j, 'branch'),
+    latest: j['latest'] == null
+        ? null
+        : ScheduleSummary.fromJson(
+            Map<String, dynamic>.from(j['latest'] as Map),
+          ),
+    previous: j['previous'] == null
+        ? null
+        : ScheduleSummary.fromJson(
+            Map<String, dynamic>.from(j['previous'] as Map),
+          ),
+    addedAreas: _ls(j, 'added_areas'),
+    removedAreas: _ls(j, 'removed_areas'),
+    changedRows: ((j['changed_rows'] as List?) ?? const [])
+        .map((e) => ChangedRow.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+  );
+  Map<String, dynamic> toJson() => {
+    'branch': branch,
+    'latest': latest?.toJson(),
+    'previous': previous?.toJson(),
+    'added_areas': addedAreas,
+    'removed_areas': removedAreas,
+    'changed_rows': changedRows.map((c) => c.toJson()).toList(),
+  };
+}

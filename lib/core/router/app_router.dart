@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/explore/presentation/explore_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/insights/presentation/insights_screen.dart';
 import '../../features/notices/data/notices_repository.dart';
 import '../../features/notices/presentation/notices_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -68,6 +69,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/insights',
+                builder: (context, state) => const InsightsScreen(),
               ),
             ],
           ),

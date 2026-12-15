@@ -383,4 +383,127 @@ class AppLocalizationsNe extends AppLocalizations {
   String lastSynced(String time) {
     return 'अन्तिम सिङ्क $time';
   }
+
+  @override
+  String get tabInsights => 'अन्तर्दृष्टि';
+
+  @override
+  String get insightsTitle => 'विश्वसनीयता अन्तर्दृष्टि';
+
+  @override
+  String get insightsBranches => 'शाखाहरू';
+
+  @override
+  String get insightsMyArea => 'मेरो क्षेत्र';
+
+  @override
+  String get insightsChanges => 'परिवर्तनहरू';
+
+  @override
+  String avgSupplyDaysMonth(String v) {
+    return 'महिना $v दिन आपूर्ति';
+  }
+
+  @override
+  String avgIntervalDays(Object v) {
+    return 'औसत अन्तर: $v दिन';
+  }
+
+  @override
+  String get drySeason => 'सुक्खा मौसम';
+
+  @override
+  String get monsoon => 'मनसुन';
+
+  @override
+  String schedulesCount(int count, int rows) {
+    return '$count तालिका · $rows पङ्क्तिहरू';
+  }
+
+  @override
+  String insightsAreaHistoryFor(String area) {
+    return '$area को इतिहास';
+  }
+
+  @override
+  String crowdRatioFlowing(String pct) {
+    return 'रिपोर्टहरूको $pct%: पानी आएको';
+  }
+
+  @override
+  String get noCrowdReports => 'यो क्षेत्रका लागि अझै कुनै दर्शक रिपोर्ट छैन।';
+
+  @override
+  String historyIntervalDays(String v) {
+    return 'अन्तर: $v दिन';
+  }
+
+  @override
+  String rowsCount(int count) {
+    return '$count पङ्क्तिहरू';
+  }
+
+  @override
+  String get insightsNoHistory => 'यो क्षेत्रका लागि मासिक इतिहास भेटिएन।';
+
+  @override
+  String scheduleDiffFor(String branch) {
+    return '$branch मा परिवर्तनहरू';
+  }
+
+  @override
+  String get latestSchedule => 'नवीनतम';
+
+  @override
+  String get previousSchedule => 'अघिल्लो';
+
+  @override
+  String get addedAreas => 'थपिएका क्षेत्रहरू';
+
+  @override
+  String get removedAreas => 'हटाइएका क्षेत्रहरू';
+
+  @override
+  String get changedRows => 'परिवर्तित पङ्क्तिहरू';
+
+  @override
+  String get noScheduleChanges => 'कुनै तालिका परिवर्तन भेटिएन।';
+
+  @override
+  String beforeAfter(Object after, Object before) {
+    return '$before → $after';
+  }
+
+  @override
+  String get pushAlertsSaved => 'पुश अलर्टहरू (सेभ गरिएका स्थानहरू)';
+
+  @override
+  String pushSubscribeFor(String area) {
+    return '$area का लागि पुश अलर्टहरू';
+  }
+
+  @override
+  String get pushStubModeNotice =>
+      'Firebase अझै कन्फिगर गरिएको छैन (google-services.json / GoogleService-Info.plist छैन), त्यसैले पुश अलर्टहरू स्थानीय-मात्र मोडमा छन्। स्थानीय रिमाइन्डरहरू अफलाइनमा काम गर्नेछन्।';
+
+  @override
+  String subscriptionSubscribed(Object area) {
+    return '$area का लागि पुश अलर्ट सक्रिय।';
+  }
+
+  @override
+  String get subscriptionUnsubscribed => 'पुश अलर्ट बन्द।';
+
+  @override
+  String get subscriptionRateLimited =>
+      'धेरै अनुरोधहरू — एक मिनेटमा पुनः प्रयास गर्नुहोस्।';
+
+  @override
+  String get widgetNoSchedule => 'आगामी पानी समय छैन';
+
+  @override
+  String get widgetTitle => 'अर्को पानी';
+
+  @override
+  String get checkingArea => 'क्षेत्र जाँच्दै…';
 }
