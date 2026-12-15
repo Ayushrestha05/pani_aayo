@@ -210,5 +210,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveArea => 'Save area';
 
   @override
+  String get onboardingWelcome => 'Welcome to Pani Aayo!';
+
+  @override
+  String get onboardingSubtitle =>
+      'Know when water reaches your tap in Kathmandu Valley.';
+
+  @override
+  String get onboardingFeatureSchedules => 'KUKL schedules with BS & AD dates';
+
+  @override
+  String get onboardingFeatureReports =>
+      'Live crowd tap reports from neighbours';
+
+  @override
+  String get onboardingFeatureNotices => 'Disruption notices and helplines';
+
+  @override
+  String get onboardingChooseArea => 'Choose my area';
+
+  @override
+  String get onboardingSkip => 'Skip for now';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingStepLocation => 'Choose your area';
+
+  @override
+  String get onboardingUseGps => 'Use my GPS location';
+
+  @override
+  String get onboardingMapHint =>
+      'Tap anywhere on the map to find nearby KUKL areas';
+
+  @override
+  String get onboardingSelectAreaHint =>
+      'Search, tap the map, or use GPS — then select at least one area.';
+
+  @override
+  String get onboardingSaveContinue => 'Save & continue';
+
+  @override
+  String onboardingSaveAreas(int count) {
+    return 'Save $count areas & continue';
+  }
+
+  @override
+  String onboardingSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get onboardingNoNearby =>
+      'No nearby KUKL areas found. Try searching or tapping another spot.';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
   String get removeArea => 'Remove';
 }

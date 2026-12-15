@@ -48,7 +48,13 @@
   "devanagariDigits": "देवनागरी अंक (०-९)",
   "alertLeadTime": "अलर्ट अगुवाइ समय",
   "leadMinutes": "{minutes} मिनेट पहिले",
-  "@leadMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@leadMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "apiBaseUrl": "API बेस URL (डिबग)",
   "apiBaseUrlHint": "पूर्वनिर्धारितका लागि खाली छोड्नुहोस्",
   "developer": "विकासकर्ता",
@@ -63,8 +69,58 @@
   "tankerNotices": "ट्यांकर सेवा",
   "disruptionNotices": "आपूर्ति बाधा",
   "crowdReports": "{flowing} आएको · {dry} नआएको (६ घण्टा)",
-  "@crowdReports": {"placeholders": {"flowing": {"type": "int"}, "dry": {"type": "int"}}},
+  "@crowdReports": {
+    "placeholders": {
+      "flowing": {
+        "type": "int"
+      },
+      "dry": {
+        "type": "int"
+      }
+    }
+  },
   "saved": "सेभ भयो",
   "saveArea": "क्षेत्र सेभ गर्नुहोस्",
+  "onboardingWelcome": "पानी आयोमा स्वागत छ!",
+  "onboardingSubtitle": "काठमाडौं उपत्यकामा तपाईंको धारामा पानी कहिले आउँछ थाहा पाउनुहोस्।",
+  "onboardingFeatureSchedules": "वि.सं. र ई.सं. मितिसहित KUKL तालिकाहरू",
+  "onboardingFeatureReports": "छिमेकीहरूबाट प्रत्यक्ष धारा रिपोर्टहरू",
+  "onboardingFeatureNotices": "अवरोध सूचनाहरू र हेल्पलाइनहरू",
+  "onboardingChooseArea": "मेरो क्षेत्र छान्नुहोस्",
+  "onboardingSkip": "छोड्नुहोस्",
+  "onboardingBack": "पछाडि",
+  "onboardingStepLocation": "तपाईंको क्षेत्र छान्नुहोस्",
+  "onboardingUseGps": "मेरो GPS स्थान प्रयोग गर्नुहोस्",
+  "onboardingMapHint": "नजिकका KUKL क्षेत्रहरू खोज्न नक्सामा जहाँ पनि थिच्नुहोस्",
+  "onboardingSelectAreaHint": "खोज्नुहोस्, नक्सा थिच्नुहोस्, वा GPS प्रयोग गर्नुहोस् — त्यसपछि कम्तीमा एउटा क्षेत्र छान्नुहोस्।",
+  "onboardingSaveContinue": "सेभ गरेर अगाडि बढ्नुहोस्",
+  "onboardingSaveAreas": "{count} क्षेत्रहरू सेभ गरेर अगाडि बढ्नुहोस्",
+  "@onboardingSaveAreas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingSelectedCount": "{count} छानियो",
+  "@onboardingSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingNoNearby": "नजिकका KUKL क्षेत्रहरू भेटिएनन्। खोज्ने वा अर्को ठाउँ थिच्ने प्रयास गर्नुहोस्।",
+  "onboardingStepOf": "चरण {current} / {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "removeArea": "हटाउनुहोस्"
 }

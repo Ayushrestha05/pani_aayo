@@ -13,6 +13,7 @@ class AppSettings {
     this.useDevanagariDigits = false,
     this.apiBaseUrlOverride,
     this.leadMinutes = 60,
+    this.onboardingCompleted = false,
   });
   final Locale locale;
   final ThemeMode themeMode;
@@ -21,6 +22,7 @@ class AppSettings {
   final bool useDevanagariDigits;
   final String? apiBaseUrlOverride;
   final int leadMinutes;
+  final bool onboardingCompleted;
 
   bool get bsPrimary => calendarPrimary == CalendarPrimary.bs;
 
@@ -33,6 +35,7 @@ class AppSettings {
     String? apiBaseUrlOverride,
     bool clearApiOverride = false,
     int? leadMinutes,
+    bool? onboardingCompleted,
   }) => AppSettings(
     locale: locale ?? this.locale,
     themeMode: themeMode ?? this.themeMode,
@@ -43,6 +46,7 @@ class AppSettings {
         ? null
         : (apiBaseUrlOverride ?? this.apiBaseUrlOverride),
     leadMinutes: leadMinutes ?? this.leadMinutes,
+    onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
   );
 }
 
@@ -58,6 +62,7 @@ class PreferencesService {
   static const _kDigits = 'devanagari_digits';
   static const _kApiOverride = 'api_base_url_override';
   static const _kLead = 'alert_lead_minutes';
+  static const _kOnboardingCompleted = 'onboarding_completed';
 
   AppSettings load() {
     final lang = _prefs.getString(_kLocale);
@@ -75,6 +80,7 @@ class PreferencesService {
       useDevanagariDigits: _prefs.getBool(_kDigits) ?? false,
       apiBaseUrlOverride: _prefs.getString(_kApiOverride),
       leadMinutes: _prefs.getInt(_kLead) ?? 60,
+      onboardingCompleted: _prefs.getBool(_kOnboardingCompleted) ?? false,
     );
   }
 
@@ -90,6 +96,7 @@ class PreferencesService {
       await _prefs.setString(_kApiOverride, s.apiBaseUrlOverride!);
     }
     await _prefs.setInt(_kLead, s.leadMinutes);
+    await _prefs.setBool(_kOnboardingCompleted, s.onboardingCompleted);
   }
 }
 
@@ -121,6 +128,8 @@ class AppSettingsController extends Notifier<AppSettings> {
   Future<void> setUseDevanagariDigits(bool v) =>
       _update(state.copyWith(useDevanagariDigits: v));
   Future<void> setLeadMinutes(int v) => _update(state.copyWith(leadMinutes: v));
+  Future<void> setOnboardingCompleted(bool v) =>
+      _update(state.copyWith(onboardingCompleted: v));
   Future<void> setApiBaseUrlOverride(String? v) async {
     final trimmed = v?.trim();
     await _update(

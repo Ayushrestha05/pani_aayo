@@ -48,7 +48,13 @@
   "devanagariDigits": "Devanagari numerals (०-९)",
   "alertLeadTime": "Alert lead time",
   "leadMinutes": "{minutes} minutes before",
-  "@leadMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@leadMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "apiBaseUrl": "API base URL (debug)",
   "apiBaseUrlHint": "Leave empty for default",
   "developer": "Developer",
@@ -63,8 +69,58 @@
   "tankerNotices": "Tanker services",
   "disruptionNotices": "Supply disruptions",
   "crowdReports": "{flowing} flowing · {dry} dry (6h)",
-  "@crowdReports": {"placeholders": {"flowing": {"type": "int"}, "dry": {"type": "int"}}},
+  "@crowdReports": {
+    "placeholders": {
+      "flowing": {
+        "type": "int"
+      },
+      "dry": {
+        "type": "int"
+      }
+    }
+  },
   "saved": "Saved",
   "saveArea": "Save area",
+  "onboardingWelcome": "Welcome to Pani Aayo!",
+  "onboardingSubtitle": "Know when water reaches your tap in Kathmandu Valley.",
+  "onboardingFeatureSchedules": "KUKL schedules with BS & AD dates",
+  "onboardingFeatureReports": "Live crowd tap reports from neighbours",
+  "onboardingFeatureNotices": "Disruption notices and helplines",
+  "onboardingChooseArea": "Choose my area",
+  "onboardingSkip": "Skip for now",
+  "onboardingBack": "Back",
+  "onboardingStepLocation": "Choose your area",
+  "onboardingUseGps": "Use my GPS location",
+  "onboardingMapHint": "Tap anywhere on the map to find nearby KUKL areas",
+  "onboardingSelectAreaHint": "Search, tap the map, or use GPS — then select at least one area.",
+  "onboardingSaveContinue": "Save & continue",
+  "onboardingSaveAreas": "Save {count} areas & continue",
+  "@onboardingSaveAreas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingSelectedCount": "{count} selected",
+  "@onboardingSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingNoNearby": "No nearby KUKL areas found. Try searching or tapping another spot.",
+  "onboardingStepOf": "Step {current} of {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "removeArea": "Remove"
 }
