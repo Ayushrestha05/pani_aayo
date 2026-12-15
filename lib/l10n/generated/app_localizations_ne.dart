@@ -506,4 +506,39 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get checkingArea => 'क्षेत्र जाँच्दै…';
+
+  @override
+  String get whatsNewTitle => 'के नयाँ छ';
+
+  @override
+  String get whatsNewSubtitle => 'यो अपडेटमा के परिवर्तन भएको छ हेर्नुहोस्।';
+
+  @override
+  String get whatsNewGotIt => 'बुझें';
+
+  @override
+  String get changelogTitle => 'परिवर्तन इतिहास';
+
+  @override
+  String get changelogCategoryFeature => 'नयाँ सुविधा';
+
+  @override
+  String get changelogCategoryImprovement => 'सुधार';
+
+  @override
+  String get changelogCategoryFix => 'त्रुटि सुधार';
+
+  @override
+  String get aboutSection => 'बारेमा';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'संस्करण $version';
+  }
+
+  @override
+  String get debugPreviewWhatsNew => '‘के नयाँ छ’ पूर्वावलोकन';
+
+  @override
+  String get changelogEmpty => 'अहिलेसम्म रिलिज नोटहरू छैनन्।';
 }

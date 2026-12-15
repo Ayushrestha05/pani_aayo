@@ -303,5 +303,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "whatsNewTitle": "What's New",
+  "whatsNewSubtitle": "See what's changed in this update.",
+  "whatsNewGotIt": "Got it",
+  "changelogTitle": "Changelog",
+  "changelogCategoryFeature": "New feature",
+  "changelogCategoryImprovement": "Improvement",
+  "changelogCategoryFix": "Bug fix",
+  "aboutSection": "About",
+  "appVersionLabel": "Version {version}",
+  "@appVersionLabel": {"placeholders": {"version": {"type": "String"}}},
+  "debugPreviewWhatsNew": "Preview What's New",
+  "changelogEmpty": "No release notes yet."
 }

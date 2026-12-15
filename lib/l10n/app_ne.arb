@@ -303,5 +303,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "whatsNewTitle": "के नयाँ छ",
+  "whatsNewSubtitle": "यो अपडेटमा के परिवर्तन भएको छ हेर्नुहोस्।",
+  "whatsNewGotIt": "बुझें",
+  "changelogTitle": "परिवर्तन इतिहास",
+  "changelogCategoryFeature": "नयाँ सुविधा",
+  "changelogCategoryImprovement": "सुधार",
+  "changelogCategoryFix": "त्रुटि सुधार",
+  "aboutSection": "बारेमा",
+  "appVersionLabel": "संस्करण {version}",
+  "@appVersionLabel": {"placeholders": {"version": {"type": "String"}}},
+  "debugPreviewWhatsNew": "‘के नयाँ छ’ पूर्वावलोकन",
+  "changelogEmpty": "अहिलेसम्म रिलिज नोटहरू छैनन्।"
 }
