@@ -212,5 +212,68 @@ class AppLocalizationsNe extends AppLocalizations {
   String get saveArea => 'क्षेत्र सेभ गर्नुहोस्';
 
   @override
+  String get onboardingWelcome => 'पानी आयोमा स्वागत छ!';
+
+  @override
+  String get onboardingSubtitle =>
+      'काठमाडौं उपत्यकामा तपाईंको धारामा पानी कहिले आउँछ थाहा पाउनुहोस्।';
+
+  @override
+  String get onboardingFeatureSchedules =>
+      'वि.सं. र ई.सं. मितिसहित KUKL तालिकाहरू';
+
+  @override
+  String get onboardingFeatureReports =>
+      'छिमेकीहरूबाट प्रत्यक्ष धारा रिपोर्टहरू';
+
+  @override
+  String get onboardingFeatureNotices => 'अवरोध सूचनाहरू र हेल्पलाइनहरू';
+
+  @override
+  String get onboardingChooseArea => 'मेरो क्षेत्र छान्नुहोस्';
+
+  @override
+  String get onboardingSkip => 'छोड्नुहोस्';
+
+  @override
+  String get onboardingBack => 'पछाडि';
+
+  @override
+  String get onboardingStepLocation => 'तपाईंको क्षेत्र छान्नुहोस्';
+
+  @override
+  String get onboardingUseGps => 'मेरो GPS स्थान प्रयोग गर्नुहोस्';
+
+  @override
+  String get onboardingMapHint =>
+      'नजिकका KUKL क्षेत्रहरू खोज्न नक्सामा जहाँ पनि थिच्नुहोस्';
+
+  @override
+  String get onboardingSelectAreaHint =>
+      'खोज्नुहोस्, नक्सा थिच्नुहोस्, वा GPS प्रयोग गर्नुहोस् — त्यसपछि कम्तीमा एउटा क्षेत्र छान्नुहोस्।';
+
+  @override
+  String get onboardingSaveContinue => 'सेभ गरेर अगाडि बढ्नुहोस्';
+
+  @override
+  String onboardingSaveAreas(int count) {
+    return '$count क्षेत्रहरू सेभ गरेर अगाडि बढ्नुहोस्';
+  }
+
+  @override
+  String onboardingSelectedCount(int count) {
+    return '$count छानियो';
+  }
+
+  @override
+  String get onboardingNoNearby =>
+      'नजिकका KUKL क्षेत्रहरू भेटिएनन्। खोज्ने वा अर्को ठाउँ थिच्ने प्रयास गर्नुहोस्।';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'चरण $current / $total';
+  }
+
+  @override
   String get removeArea => 'हटाउनुहोस्';
 }

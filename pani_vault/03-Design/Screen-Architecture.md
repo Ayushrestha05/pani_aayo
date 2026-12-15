@@ -18,6 +18,8 @@ updated: 2026-12-14
 
 Detail routes: `/home/schedule/:rowId`, `/explore/area`, `/notices/:id`. Phase 2: `/insights` (reliability, from `/v1/analytics/*`).
 
+First-run route: `/onboarding` (top-level `GoRoute` outside the shell, so no bottom `NavigationBar`) — 2-step welcome + location setup (GPS / map tap / text search → `/v1/nearby` or `/v1/areas`, saving selections to `saved_locations`). Router `redirect` rule: while `onboarding_completed` is false every route redirects to `/onboarding`; once true, `/onboarding` redirects to `/home`.
+
 ## States (every data screen)
 
 Loading skeleton → content | empty (localized CTA, e.g. Home → Explore) | offline (cached data + banner) | error (localized message + retry). See Templates/Screen.

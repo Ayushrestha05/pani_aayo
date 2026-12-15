@@ -17,10 +17,15 @@ class ExploreRepository {
         .toList();
   }
 
-  Future<List<NearbyZone>> nearby(double lat, double lng) async {
+  Future<List<NearbyZone>> nearby(
+    double lat,
+    double lng, {
+    double radiusKm = 2.0,
+    int limit = 5,
+  }) async {
     final data = await _client.get(
       '/v1/nearby',
-      query: {'lat': lat, 'lng': lng, 'radius_km': 2.0, 'limit': 5},
+      query: {'lat': lat, 'lng': lng, 'radius_km': radiusKm, 'limit': limit},
     );
     return ((data as List?) ?? const [])
         .map((e) => NearbyZone.fromJson(Map<String, dynamic>.from(e as Map)))

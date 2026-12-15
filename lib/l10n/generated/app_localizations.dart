@@ -479,6 +479,108 @@ abstract class AppLocalizations {
   /// **'Save area'**
   String get saveArea;
 
+  /// No description provided for @onboardingWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Pani Aayo!'**
+  String get onboardingWelcome;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Know when water reaches your tap in Kathmandu Valley.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingFeatureSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'KUKL schedules with BS & AD dates'**
+  String get onboardingFeatureSchedules;
+
+  /// No description provided for @onboardingFeatureReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Live crowd tap reports from neighbours'**
+  String get onboardingFeatureReports;
+
+  /// No description provided for @onboardingFeatureNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'Disruption notices and helplines'**
+  String get onboardingFeatureNotices;
+
+  /// No description provided for @onboardingChooseArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose my area'**
+  String get onboardingChooseArea;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingStepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your area'**
+  String get onboardingStepLocation;
+
+  /// No description provided for @onboardingUseGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my GPS location'**
+  String get onboardingUseGps;
+
+  /// No description provided for @onboardingMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere on the map to find nearby KUKL areas'**
+  String get onboardingMapHint;
+
+  /// No description provided for @onboardingSelectAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, tap the map, or use GPS — then select at least one area.'**
+  String get onboardingSelectAreaHint;
+
+  /// No description provided for @onboardingSaveContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & continue'**
+  String get onboardingSaveContinue;
+
+  /// No description provided for @onboardingSaveAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {count} areas & continue'**
+  String onboardingSaveAreas(int count);
+
+  /// No description provided for @onboardingSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String onboardingSelectedCount(int count);
+
+  /// No description provided for @onboardingNoNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'No nearby KUKL areas found. Try searching or tapping another spot.'**
+  String get onboardingNoNearby;
+
+  /// No description provided for @onboardingStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepOf(int current, int total);
+
   /// No description provided for @removeArea.
   ///
   /// In en, this message translates to:

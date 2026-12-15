@@ -1,11 +1,9 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../core/location/location_service.dart';
 import '../../../core/network/api_models.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/explore_repository.dart';
@@ -61,34 +59,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       _error = null;
     });
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) {
-        throw _LocationFailure(l.locationServicesDisabled, openLocationSettings: true);
-      }
-      var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-      if (permission == LocationPermission.deniedForever) {
-        throw _LocationFailure(l.locationPermissionPermanentlyDenied, openAppSettings: true);
-      }
-      if (permission == LocationPermission.denied) {
-        throw _LocationFailure(l.locationPermissionDenied);
-      }
-      Position pos;
-      try {
-        pos = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(
-            accuracy: LocationAccuracy.high,
-            timeLimit: Duration(seconds: 20),
-          ),
-        );
-      } on TimeoutException {
-        final lastKnown = await Geolocator.getLastKnownPosition();
-        if (lastKnown == null) {
-          throw _LocationFailure(l.locationUnavailable);
-        }
-        pos = lastKnown;
-      }
+      final pos = await ref.read(locationServiceProvider).getCurrentPosition();
       final results = await ref
           .read(exploreRepositoryProvider)
           .nearby(pos.latitude, pos.longitude);
@@ -97,23 +68,39 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         _nearby = results;
         _busy = false;
       });
-    } on _LocationFailure catch (failure) {
+    } on LocationFailure catch (failure) {
       if (!mounted) return;
+      final (message, openSettings) = switch (failure.reason) {
+        LocationFailureReason.servicesDisabled => (
+          l.locationServicesDisabled,
+          true,
+        ),
+        LocationFailureReason.permissionDeniedForever => (
+          l.locationPermissionPermanentlyDenied,
+          true,
+        ),
+        LocationFailureReason.permissionDenied => (
+          l.locationPermissionDenied,
+          false,
+        ),
+        LocationFailureReason.unavailable => (l.locationUnavailable, false),
+      };
       setState(() {
         _busy = false;
-        _error = failure.message;
+        _error = message;
       });
-      if (failure.openAppSettings || failure.openLocationSettings) {
+      if (openSettings) {
+        final service = ref.read(locationServiceProvider);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(failure.message),
+            content: Text(message),
             action: SnackBarAction(
               label: l.openSettings,
               onPressed: () {
-                if (failure.openLocationSettings) {
-                  Geolocator.openLocationSettings();
+                if (failure.reason == LocationFailureReason.servicesDisabled) {
+                  service.openLocationSettings();
                 } else {
-                  Geolocator.openAppSettings();
+                  service.openAppSettings();
                 }
               },
             ),
@@ -276,18 +263,6 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       ),
     );
   }
-}
-
-class _LocationFailure implements Exception {
-  const _LocationFailure(
-    this.message, {
-    this.openAppSettings = false,
-    this.openLocationSettings = false,
-  });
-
-  final String message;
-  final bool openAppSettings;
-  final bool openLocationSettings;
 }
 
 /// Detail sheet route target: schedules for a queried area.
