@@ -21,7 +21,7 @@ updated: 2026-12-14
 
 ## SharedPreferences keys
 
-`locale` (`en`|`ne`) · `theme_mode` (`system`|`light`|`dark`) · `use_dynamic_color` (bool) · `calendar_primary` (`bs`|`ad`) · `devanagari_digits` (bool) · `api_base_url_override` (String?, debug) · lead-time prefs under `alert_lead_minutes` + `reminders_enabled` (bool) + `reminder_presets` (string list: `fifteenMin`/`oneHour`/`eveningBefore`) · `onboarding_completed` (bool, first-run gate to `/home`).
+`locale` (`en`|`ne`) · `theme_mode` (`system`|`light`|`dark`) · `use_dynamic_color` (bool) · `calendar_primary` (`bs`|`ad`) · `devanagari_digits` (bool) · `api_base_url_override` (String?, debug) · lead-time prefs under `alert_lead_minutes` + `reminders_enabled` (bool) + `reminder_presets` (string list: `fifteenMin`/`oneHour`/`eveningBefore`) · `onboarding_completed` (bool, first-run gate to `/home`) · `last_seen_changelog_version` (String?, last app version whose release notes were seen; seeded silently on onboarding completion / first launch after upgrade detection, then updated when the What's New modal is dismissed).
 
 Managed by `PreferencesService` + `AppSettingsController` (Riverpod `Notifier`). See [[05-Decisions/ADR-002-Handwritten-Riverpod-Dio-Sqflite]].
 
