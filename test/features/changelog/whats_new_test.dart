@@ -160,7 +160,7 @@ void main() {
       },
       size: const Size(400, 2600),
     );
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byIcon(Icons.settings_outlined).first);
     await tester.pumpAndSettle();
     expect(find.text('About'), findsOneWidget);
     expect(find.text('Version 1.0.0'), findsOneWidget);

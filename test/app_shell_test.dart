@@ -59,28 +59,28 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Tab 0: Home (My Water), empty state CTA visible.
-    expect(find.text('My Water'), findsWidgets);
+    // Tab 0: Today, empty state CTA visible.
+    expect(find.text('Today'), findsOneWidget);
     expect(find.text('No saved areas yet.'), findsOneWidget);
     expect(find.text('Explore areas'), findsOneWidget);
 
-    // Tab 1: Explore.
-    await tester.tap(find.text('Explore').last);
+    // Tab 1: Map.
+    await tester.tap(find.text('Map').last);
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsWidgets);
 
-    // Tab 2: Insights.
-    await tester.tap(find.text('Insights'));
+    // Tab 2: Notices.
+    await tester.tap(find.text('Notices').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Helplines'), findsOneWidget);
+
+    // Tab 3: Stats.
+    await tester.tap(find.text('Stats').last);
     await tester.pumpAndSettle();
     expect(find.text('Reliability Insights'), findsOneWidget);
 
-    // Tab 3: Notices.
-    await tester.tap(find.text('Notices'));
-    await tester.pumpAndSettle();
-    expect(find.text('Citizen Notices'), findsOneWidget);
-
-    // Tab 4: Settings.
-    await tester.tap(find.text('Settings'));
+    // Settings pushed from top App Bar gear icon.
+    await tester.tap(find.byIcon(Icons.settings_outlined).first);
     await tester.pumpAndSettle();
     expect(find.text('Alerts & Settings'), findsOneWidget);
 
