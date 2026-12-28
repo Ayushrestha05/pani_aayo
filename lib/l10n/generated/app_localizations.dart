@@ -104,13 +104,13 @@ abstract class AppLocalizations {
   /// No description provided for @tabHome.
   ///
   /// In en, this message translates to:
-  /// **'My Water'**
+  /// **'Today'**
   String get tabHome;
 
   /// No description provided for @tabExplore.
   ///
   /// In en, this message translates to:
-  /// **'Explore'**
+  /// **'Map'**
   String get tabExplore;
 
   /// No description provided for @tabNotices.
@@ -128,19 +128,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'My Water'**
+  /// **'Today'**
   String get homeTitle;
 
   /// No description provided for @exploreTitle.
   ///
   /// In en, this message translates to:
-  /// **'Explore'**
+  /// **'Map'**
   String get exploreTitle;
 
   /// No description provided for @noticesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Notices & Helplines'**
+  /// **'Notices'**
   String get noticesTitle;
 
   /// No description provided for @settingsTitle.
@@ -152,13 +152,13 @@ abstract class AppLocalizations {
   /// No description provided for @citizenNotices.
   ///
   /// In en, this message translates to:
-  /// **'Citizen Notices'**
+  /// **'Notices'**
   String get citizenNotices;
 
   /// No description provided for @helplinesAndTankers.
   ///
   /// In en, this message translates to:
-  /// **'Helplines & Tankers'**
+  /// **'Helplines'**
   String get helplinesAndTankers;
 
   /// No description provided for @loading.
@@ -770,7 +770,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabInsights.
   ///
   /// In en, this message translates to:
-  /// **'Insights'**
+  /// **'Stats'**
   String get tabInsights;
 
   /// No description provided for @insightsTitle.

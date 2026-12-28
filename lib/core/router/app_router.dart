@@ -2,16 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/changelog/presentation/changelog_screen.dart';
 import '../../features/explore/presentation/explore_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/insights/presentation/insights_screen.dart';
 import '../../features/notices/data/notices_repository.dart';
 import '../../features/notices/presentation/notices_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
-import '../storage/preferences_service.dart';
 import '../../features/settings/presentation/settings_screen.dart';
-import '../../features/changelog/presentation/changelog_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../storage/preferences_service.dart';
 import 'app_shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -37,6 +37,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+        routes: [
+          GoRoute(
+            path: 'changelog',
+            builder: (context, state) => const ChangelogScreen(),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -76,14 +86,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/insights',
-                builder: (context, state) => const InsightsScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: '/notices',
                 builder: (context, state) => const NoticesScreen(),
                 routes: [
@@ -117,14 +119,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/settings',
-                builder: (context, state) => const SettingsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'changelog',
-                    builder: (context, state) => const ChangelogScreen(),
-                  ),
-                ],
+                path: '/insights',
+                builder: (context, state) => const InsightsScreen(),
               ),
             ],
           ),
