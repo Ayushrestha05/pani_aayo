@@ -8,6 +8,7 @@ import '../../../core/location/location_service.dart';
 import '../../../core/network/api_models.dart';
 import '../../../core/storage/preferences_service.dart';
 import '../../../core/utils/date_formatters.dart';
+import '../../../core/widgets/pani_brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/explore_repository.dart';
 import '../../home/data/home_repository.dart';
@@ -312,7 +313,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
           ),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(l.exploreTitle)),
+      appBar: AppBar(
+        title: Text(l.exploreTitle),
+        actions: const [SettingsActionButton()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
