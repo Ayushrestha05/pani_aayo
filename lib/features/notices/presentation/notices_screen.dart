@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/network/api_models.dart';
 import '../../../core/storage/preferences_service.dart';
 import '../../../core/utils/date_formatters.dart';
+import '../../../core/widgets/pani_brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../explore/data/explore_repository.dart';
 import '../data/notices_repository.dart';
@@ -42,7 +43,10 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
         if (n.category != null && n.category!.isNotEmpty) n.category!,
     }.toList()..sort();
     return Scaffold(
-      appBar: AppBar(title: Text(l.noticesTitle)),
+      appBar: AppBar(
+        title: Text(l.noticesTitle),
+        actions: const [SettingsActionButton()],
+      ),
       body: Column(
         children: [
           Padding(
