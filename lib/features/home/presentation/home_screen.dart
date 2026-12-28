@@ -11,6 +11,7 @@ import '../../../core/storage/preferences_service.dart';
 import '../../../core/sync/sync_service.dart';
 import '../../../core/theme/semantic_colors.dart';
 import '../../../core/utils/date_formatters.dart';
+import '../../../core/widgets/pani_brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/home_repository.dart';
 import '../domain/saved_location.dart';
@@ -64,25 +65,46 @@ class TapReportButtons extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final semantic = Theme.of(context).pani;
-    final flowing = FilledButton.tonalIcon(
+    final flowing = FilledButton.icon(
       onPressed: () => reportTap(context, ref, row, TapStatus.waterFlowing),
       icon: const Icon(Icons.water_drop, size: 18),
-      label: Text(l.reportWaterFlowing),
+      label: Text(
+        l.reportWaterFlowing,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+      ),
       style: FilledButton.styleFrom(
-        foregroundColor: semantic.waterFlowing,
-        visualDensity: compact ? VisualDensity.compact : null,
+        backgroundColor: semantic.waterFlowing,
+        foregroundColor: semantic.onWaterFlowing,
+        minimumSize: const Size(0, 48),
+        padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
-    final dry = FilledButton.tonalIcon(
+    final dry = OutlinedButton.icon(
       onPressed: () => reportTap(context, ref, row, TapStatus.dryTap),
       icon: const Icon(Icons.water_drop_outlined, size: 18),
-      label: Text(l.reportDryTap),
-      style: FilledButton.styleFrom(
-        foregroundColor: semantic.dryTap,
-        visualDensity: compact ? VisualDensity.compact : null,
+      label: Text(
+        l.reportDryTap,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+      ),
+      style: OutlinedButton.styleFrom(
+        backgroundColor: semantic.dryTap,
+        foregroundColor: semantic.onDryTap,
+        side: BorderSide(color: semantic.dryTapBorder, width: 1),
+        minimumSize: const Size(0, 48),
+        padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
-    return Wrap(spacing: 8, runSpacing: 8, children: [flowing, dry]);
+    return Row(
+      children: [
+        Expanded(child: flowing),
+        const SizedBox(width: 8),
+        Expanded(child: dry),
+      ],
+    );
   }
 }
 
@@ -184,13 +206,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ref.watch(savedLocationsProvider).value ?? const <SavedLocation>[];
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.homeTitle),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const PaniBrandMark(size: 30, borderRadius: 8),
+            const SizedBox(width: 10),
+            Text(l.appTitle),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: l.retry,
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: _refresh,
           ),
+          const SettingsActionButton(),
         ],
       ),
       body: schedules.when(
@@ -435,8 +466,8 @@ class _CountdownHero extends StatelessWidget {
       CountdownKind.passed => l.noUpcomingWindow,
       CountdownKind.unknown => l.nextWater,
     };
+    final scheme = Theme.of(context).colorScheme;
     return Card(
-      color: Theme.of(context).colorScheme.primaryContainer,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -446,36 +477,56 @@ class _CountdownHero extends StatelessWidget {
               children: [
                 Icon(
                   flowing ? Icons.water_drop : Icons.schedule,
-                  size: 18,
-                  color: semantic.waterFlowing,
+                  size: 16,
+                  color: semantic.primaryLight,
                 ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    statusText,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: semantic.waterFlowing,
-                      fontWeight: FontWeight.w700,
+                    flowing ? l.waterFlowingNow : l.nextWater,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
                     ),
                   ),
                 ),
-                if (flowing)
-                  Chip(
-                    avatar: Icon(
-                      Icons.verified,
-                      size: 16,
-                      color: semantic.verifiedBadge,
-                    ),
-                    label: Text(l.waterFlowingNow),
-                    visualDensity: VisualDensity.compact,
+                Text(
+                  _paired(settings, window),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(row.areas, style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              statusText,
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                color: scheme.onSurface,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: flowing ? 0.65 : 0.25,
+                minHeight: 6,
+                backgroundColor: scheme.surfaceContainerHigh,
+                valueColor: AlwaysStoppedAnimation<Color>(scheme.primary),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              row.areas,
+              style: Theme.of(context).textTheme.titleMedium,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: 4),
-            Text('${row.branch}${row.zone.isEmpty ? '' : ' · ${row.zone}'}'),
-            const SizedBox(height: 8),
+            Text(
+              '${row.branch}${row.zone.isEmpty ? '' : ' · ${row.zone}'}',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+            const SizedBox(height: 2),
             Text(
               _paired(settings, window),
               style: Theme.of(context).textTheme.titleMedium,
@@ -537,13 +588,16 @@ class ScheduleDetailScreen extends ConsumerWidget {
                   spacing: 8,
                   children: [
                     Chip(
+                      backgroundColor: semantic.verifiedBadge,
+                      side: BorderSide.none,
                       avatar: Icon(
                         Icons.verified_outlined,
                         size: 16,
-                        color: semantic.verifiedBadge,
+                        color: semantic.onVerifiedBadge,
                       ),
                       label: Text(
                         l.verificationStatus(detail.verificationStatus),
+                        style: TextStyle(color: semantic.onVerifiedBadge),
                       ),
                     ),
                     Chip(
