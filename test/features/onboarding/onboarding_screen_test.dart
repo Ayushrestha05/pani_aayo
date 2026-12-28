@@ -217,7 +217,7 @@ void main() {
     expect(home.saved.single.areaName, 'Baneshwor');
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('onboarding_completed'), isTrue);
-    expect(find.text('My Water'), findsWidgets);
+    expect(find.text('Today'), findsWidgets);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
@@ -261,7 +261,7 @@ void main() {
     await tester.tap(find.textContaining('Save 1 areas'));
     await tester.pumpAndSettle();
     expect(home.saved, hasLength(1));
-    expect(find.text('My Water'), findsWidgets);
+    expect(find.text('Today'), findsWidgets);
   });
 
   testWidgets('skip marks onboarding completed and lands on My Water', (
@@ -273,6 +273,6 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('onboarding_completed'), isTrue);
     expect(prefs.getString('last_seen_changelog_version'), '1.0.0');
-    expect(find.text('My Water'), findsWidgets);
+    expect(find.text('Today'), findsWidgets);
   });
 }

@@ -13,34 +13,34 @@ class AppLocalizationsNe extends AppLocalizations {
   String get appTitle => 'पानी आयो!';
 
   @override
-  String get tabHome => 'मेरो पानी';
+  String get tabHome => 'आज';
 
   @override
-  String get tabExplore => 'खोज्नुहोस्';
+  String get tabExplore => 'नक्सा';
 
   @override
-  String get tabNotices => 'सूचनाहरू';
+  String get tabNotices => 'सूचना';
 
   @override
   String get tabSettings => 'सेटिङहरू';
 
   @override
-  String get homeTitle => 'मेरो पानी';
+  String get homeTitle => 'आज';
 
   @override
-  String get exploreTitle => 'खोज्नुहोस्';
+  String get exploreTitle => 'नक्सा';
 
   @override
-  String get noticesTitle => 'सूचना र हेल्पलाइन';
+  String get noticesTitle => 'सूचना';
 
   @override
   String get settingsTitle => 'अलर्ट र सेटिङहरू';
 
   @override
-  String get citizenNotices => 'नागरिक सूचनाहरू';
+  String get citizenNotices => 'सूचना';
 
   @override
-  String get helplinesAndTankers => 'हेल्पलाइन र ट्यांकर';
+  String get helplinesAndTankers => 'हेल्पलाइन';
 
   @override
   String get loading => 'लोड हुँदैछ…';
@@ -385,7 +385,7 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get tabInsights => 'अन्तर्दृष्टि';
+  String get tabInsights => 'तथ्यांक';
 
   @override
   String get insightsTitle => 'विश्वसनीयता अन्तर्दृष्टि';

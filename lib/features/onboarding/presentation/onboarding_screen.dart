@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../core/location/location_service.dart';
 import '../../../core/storage/preferences_service.dart';
+import '../../../core/widgets/pani_brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../explore/data/explore_repository.dart';
 import '../../home/data/home_repository.dart';
@@ -318,60 +319,84 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _welcome(AppLocalizations l) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     Widget bullet(IconData icon, String text) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       child: Row(
         children: [
-          Icon(icon, color: theme.colorScheme.primary),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text)),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: scheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, size: 20, color: scheme.primary),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurface,
+              ),
+            ),
+          ),
         ],
       ),
     );
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          child: Column(
-            children: [
-              Icon(
-                Icons.water_drop,
-                size: 72,
-                color: theme.colorScheme.primary,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                l.appTitle,
-                style: theme.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(l.onboardingSubtitle, textAlign: TextAlign.center),
-            ],
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20),
+            child: Column(
+              children: [
+                const PaniBrandMark(size: 72, borderRadius: 16),
+                const SizedBox(height: 16),
+                Text(
+                  l.appTitle,
+                  style: theme.textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l.onboardingSubtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 24),
-        Text(l.onboardingWelcome, style: theme.textTheme.titleLarge),
-        const SizedBox(height: 12),
-        bullet(Icons.schedule, l.onboardingFeatureSchedules),
-        bullet(Icons.groups, l.onboardingFeatureReports),
-        bullet(
-          Icons.notification_important_outlined,
-          l.onboardingFeatureNotices,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Text(l.onboardingWelcome, style: theme.textTheme.titleMedium),
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 12),
+        Card(
+          child: Column(
+            children: [
+              bullet(Icons.schedule, l.onboardingFeatureSchedules),
+              const Divider(indent: 66),
+              bullet(Icons.groups_outlined, l.onboardingFeatureReports),
+              const Divider(indent: 66),
+              bullet(
+                Icons.notification_important_outlined,
+                l.onboardingFeatureNotices,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28),
         FilledButton.icon(
           onPressed: _next,
           icon: const Icon(Icons.location_on_outlined),
           label: Text(l.onboardingChooseArea),
-          style: FilledButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-          ),
         ),
       ],
     );

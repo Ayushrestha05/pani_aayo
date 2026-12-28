@@ -13,10 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Pani Aayo!';
 
   @override
-  String get tabHome => 'My Water';
+  String get tabHome => 'Today';
 
   @override
-  String get tabExplore => 'Explore';
+  String get tabExplore => 'Map';
 
   @override
   String get tabNotices => 'Notices';
@@ -25,22 +25,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSettings => 'Settings';
 
   @override
-  String get homeTitle => 'My Water';
+  String get homeTitle => 'Today';
 
   @override
-  String get exploreTitle => 'Explore';
+  String get exploreTitle => 'Map';
 
   @override
-  String get noticesTitle => 'Notices & Helplines';
+  String get noticesTitle => 'Notices';
 
   @override
   String get settingsTitle => 'Alerts & Settings';
 
   @override
-  String get citizenNotices => 'Citizen Notices';
+  String get citizenNotices => 'Notices';
 
   @override
-  String get helplinesAndTankers => 'Helplines & Tankers';
+  String get helplinesAndTankers => 'Helplines';
 
   @override
   String get loading => 'Loading…';
@@ -381,7 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tabInsights => 'Insights';
+  String get tabInsights => 'Stats';
 
   @override
   String get insightsTitle => 'Reliability Insights';

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_models.dart';
 import '../../../core/theme/semantic_colors.dart';
+import '../../../core/widgets/pani_brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../explore/data/explore_repository.dart';
 import '../../home/data/home_repository.dart' show savedLocationsProvider;
@@ -26,7 +27,10 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(l.insightsTitle)),
+      appBar: AppBar(
+        title: Text(l.insightsTitle),
+        actions: const [SettingsActionButton()],
+      ),
       body: Column(
         children: [
           Padding(
@@ -195,6 +199,7 @@ class _CompareBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final semantic = Theme.of(context).pani;
+    final scheme = Theme.of(context).colorScheme;
     final frac = value == null || maxValue <= 0
         ? 0.0
         : (value! / maxValue).clamp(0.0, 1.0);
@@ -206,17 +211,26 @@ class _CompareBar extends StatelessWidget {
         ),
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
               value: frac,
-              minHeight: 12,
-              color: semantic.waterFlowing,
-              backgroundColor: semantic.waterFlowing.withValues(alpha: 0.15),
+              minHeight: 8,
+              color: semantic.primaryLight,
+              backgroundColor: scheme.surfaceContainerHigh,
             ),
           ),
         ),
-        const SizedBox(width: 8),
-        Text(_fmtNum(value), style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(width: 10),
+        SizedBox(
+          width: 34,
+          child: Text(
+            _fmtNum(value),
+            textAlign: TextAlign.end,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
       ],
     );
   }

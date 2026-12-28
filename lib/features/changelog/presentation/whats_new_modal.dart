@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/pani_brand_mark.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/changelog_entry.dart';
 import 'widgets/changelog_release_card.dart';
@@ -53,19 +54,9 @@ class _WhatsNewContent extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
+          const Align(
             alignment: Alignment.centerLeft,
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Icon(
-                Icons.new_releases_outlined,
-                color: theme.colorScheme.onPrimaryContainer,
-              ),
-            ),
+            child: PaniBrandMark(size: 48, borderRadius: 12),
           ),
           const SizedBox(height: 16),
           Text(l.whatsNewTitle, style: theme.textTheme.headlineSmall),
